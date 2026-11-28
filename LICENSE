@@ -1,0 +1,31 @@
+XLRstats web v3 "League Edition" (CakePHP 5 port)
+
+Licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0
+Unported License (CC BY-NC-SA 3.0), the same licence as the original XLRstats
+web v3 source this project is derived from.
+
+(CC) BY-NC-SA 2005-2013, Mark Weirath, Ozgur Uysal (original XLRstats)
+(CC) BY-NC-SA, contributors to this port (see NOTICE.md)
+
+You are free to:
+  Share  - copy and redistribute the material in any medium or format
+  Adapt  - remix, transform, and build upon the material
+
+Under the following terms:
+  Attribution   - You must give appropriate credit, keep the copyright and
+                  licence notices in the file headers, and indicate if changes
+                  were made.
+  NonCommercial - You may not use the material for commercial purposes.
+  ShareAlike    - If you remix, transform, or build upon the material, you must
+                  distribute your contributions under the same licence as the
+                  original.
+
+This is a human-readable summary, not a substitute for the licence. The full,
+legally binding text is at:
+
+  Licence deed:  https://creativecommons.org/licenses/by-nc-sa/3.0/
+  Legal code:    https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode
+
+SPDX-License-Identifier: CC-BY-NC-SA-3.0
+
+Third-party components keep their own licences; see NOTICE.md.

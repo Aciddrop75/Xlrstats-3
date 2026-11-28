@@ -89,6 +89,8 @@ The original XLRstats code, graphics and texts are published under the **Creativ
 by Mark Weirath and Özgür Uysal (<http://www.xlrstats.com>). The licence header of every converted file is
 kept, and this port is released under the same licence: attribution, non-commercial use, share alike.
 
+The licence is in `LICENSE`; `NOTICE.md` credits the original authors and lists the third-party components with their own licences.
+
 CakePHP and the Authentication plugin (in `vendor/`) are MIT licensed. The old GeoIP data files in `webroot/` and the
 PHP include files in `lib/geoip/` are from MaxMind (their original licence terms apply). The downloaded location
 database is DB-IP "IP to City Lite" (CC BY 4.0, credit shown in the footer) or MaxMind GeoLite2 (GeoLite2 EULA).
