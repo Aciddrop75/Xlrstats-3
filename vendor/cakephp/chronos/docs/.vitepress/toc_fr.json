@@ -1,0 +1,11 @@
+{
+  "/fr/": [
+    {
+      "text": "CakePHP Chronos",
+      "collapsed": false,
+      "items": [
+        { "text": "API", "link": "https://api.cakephp.org/chronos" }
+      ]
+    }
+  ]
+}

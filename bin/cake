@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+################################################################################
+# Shell wrapper for the CakePHP console (used for the XLRstats cron command).
+################################################################################
+SOURCE="$0"
+while [ -h "$SOURCE" ]; do
+    DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+    SOURCE="$(readlink "$SOURCE")"
+    case "$SOURCE" in /*) ;; *) SOURCE="$DIR/$SOURCE" ;; esac
+done
+DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+exec php "$DIR/cake.php" "$@"

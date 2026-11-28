@@ -1,0 +1,26 @@
+# files that belong to one installation (never commit these)
+/config/app_local.php
+/config/install.lock
+/config/location.json
+/config/image_sources.json
+/config/games/local/*.php
+/webroot/img/branding/
+
+# runtime folders: keep the empty folders, not what is inside
+/logs/*
+!/logs/.htaccess
+/tmp/cache/*
+/tmp/sessions/*
+/tmp/tests/*
+/tmp/geoip/
+!.gitkeep
+
+# misc
+__pycache__/
+*.pyc
+*.part
+*.tmp
+/urt43-maps-for-profile.txt
+Thumbs.db
+.vscode/
+.idea/
