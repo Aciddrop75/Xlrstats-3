@@ -19,7 +19,7 @@
 <div class="row-fluid">
 
 	<div class="span4">
-		<h3><?php echo $this->XlrFunctions->getWeaponName($weaponData['WeaponStat']['name']); ?></h3>
+		<h3><?php echo h($this->XlrFunctions->getWeaponName($weaponData['WeaponStat']['name'])); ?></h3>
 		<div>
 			<?php echo $this->XlrFunctions->getWeaponImage($weaponData['WeaponStat']['name'], array(
 				'class' => 'img-polaroid'

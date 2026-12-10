@@ -14,7 +14,7 @@
  */
 
 $serverName = $this->Data->serverName();
-$serverName = $this->XlrFunctions->stripColors($serverName);
+$serverName = $this->XlrFunctions->serverLabel($serverName);
 $this->assign('title', __('XLRstats • {0}', $serverName));
 ?>
 

@@ -34,7 +34,7 @@ for ($i = 0; $i < $count; $i++) {
 		}
 		// Reason
 		if ($k == 2) {
-			$v = $this->XlrFunctions->stripColors($v);
+			$v = h($this->XlrFunctions->stripColors($v));
 		}
 		// Time Added
 		if ($k == 4) {

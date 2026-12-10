@@ -25,7 +25,7 @@ for ($i = 0; $i < $count; $i++) {
 		//Map Name
 		if ($k == 1) {
 			$mapImage = $this->XlrFunctions->getMapImage($v);
-			$mapName = $this->Html->link('<b><small>' . $this->XlrFunctions->getMapName($v) . '</small></b>',
+			$mapName = $this->Html->link('<b><small>' . h($this->XlrFunctions->getMapName($v)) . '</small></b>',
 				array(
 					'plugin' => null,
 					'controller' => 'map_stats',

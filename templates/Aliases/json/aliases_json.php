@@ -17,6 +17,10 @@
 $count = count($aliases['aaData']);
 for ( $i = 0; $i < $count; $i++) {
 	foreach ($aliases['aaData'][$i] as $k => &$v) {
+		// Alias: a name chosen by the player, shown as HTML by the table
+		if ($k == 0) {
+			$v = h((string)$v);
+		}
 		// $ of Times Used.
 		// Next line is a bug in B3 alias counting. Seems to start with 0 instead of 1
 		if ($k == 1) {

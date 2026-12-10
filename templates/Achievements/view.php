@@ -30,7 +30,7 @@ $shownAchievements = 9;
 <div class="row-fluid">
 	<div class="span12">
 		<div class="span6">
-			<h3><?php echo '<i class="icon-user icon-4x"></i> ' . __('Your #1 specialism') . ': ' . $this->XlrFunctions->getWeaponName(key($sortedAchievements)) . ' ' . __('Specialist') ?></h3>
+			<h3><?php echo '<i class="icon-user icon-4x"></i> ' . __('Your #1 specialism') . ': ' . h($this->XlrFunctions->getWeaponName(key($sortedAchievements))) . ' ' . __('Specialist') ?></h3>
 			<div class="progress progress-warning progress-striped active">
 				<div class="bar" style="width: <?php echo ($firstValue % $trophyValue) / ($trophyValue / 100); ?>%"></div>
 			</div>
@@ -81,7 +81,7 @@ $shownAchievements = 9;
 		?>
 		<div class="row-fluid">
 			<div class="span12">
-				<h3><?php echo $place . ': ' . $this->XlrFunctions->getWeaponName($k) ?></h3>
+				<h3><?php echo $place . ': ' . h($this->XlrFunctions->getWeaponName($k)) ?></h3>
 				<?php if ($v > 0) { ?>
 					<div class="progress progress-success">
 						<div class="bar" style="width: <?php echo ($v % $trophyValue) / ($trophyValue / 100); ?>%"></div>
@@ -143,7 +143,7 @@ $shownAchievements = 9;
 			} ?>
 			<div class="row-fluid">
 				<div class="span3">
-				<?php echo '<strong>' . $place . ': ' . $this->XlrFunctions->getWeaponName($k) . '</strong>'; ?>
+				<?php echo '<strong>' . $place . ': ' . h($this->XlrFunctions->getWeaponName($k)) . '</strong>'; ?>
 				</div>
 				<div class="span9">
 					<?php echo '<i class="icon-trophy icon-large"></i> ' .

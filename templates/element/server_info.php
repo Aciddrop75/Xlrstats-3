@@ -147,15 +147,15 @@ $playerNames = $this->Data->serverPlayerNames();
 					</div>
 					<?php } ?>
 
-					<h1><?php echo $this->XlrFunctions->stripColors($gameServerName); ?></h1>
+					<h1><?php echo h($this->XlrFunctions->stripColors($gameServerName)); ?></h1>
 					<div class="slogan">
-						<?php echo $this->Text->truncate($serverInfo['serverDescription'],
+						<?php echo h($this->Text->truncate((string)$serverInfo['serverDescription'],
 							100,
 							array(
 								'ending' => '...',
 								'exact'		=> true,
 							)
-						); ?>
+						)); ?>
 					</div>
 
 				</div>
@@ -191,7 +191,7 @@ $playerNames = $this->Data->serverPlayerNames();
 							$leagueName = $leagueValue[3] . '';
 							$separator = ' • ';
 						endif;
-						echo $leagueName . $separator . $this->XlrFunctions->stripColors($gameServerName);
+						echo h($leagueName . $separator . $this->XlrFunctions->stripColors($gameServerName));
 						?>
 						<span class="pull-right">
 							<?php echo $this->element('donate_button') ?>

@@ -13,7 +13,7 @@
  * @version       0.1
  */
 
-$serverName = $this->XlrFunctions->stripColors($serverName);
+$serverName = $this->XlrFunctions->serverLabel($serverName);
 $this->assign('title', __('Server Options • {0} • XLRstats', $serverName));
 ?>
 

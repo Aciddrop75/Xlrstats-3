@@ -15,7 +15,7 @@
 <div class="row-fluid">
 
 	<div class="span4">
-		<h3><?php echo $this->XlrFunctions->getMapName($mapData['MapStat']['name']); ?></h3>
+		<h3><?php echo h($this->XlrFunctions->getMapName($mapData['MapStat']['name'])); ?></h3>
 		<div>
 			<?php echo $this->XlrFunctions->getMapImage($mapData['MapStat']['name'], array(
 				'class' => 'img-polaroid'

@@ -21,6 +21,7 @@ class OptionsTable extends AppTable
         ['website', 'show_map', '1', '<b>[Yes]</b> Show the map on the Online Players page'],
         ['website', 'show_players_on_map', '1', '<b>[Yes]</b> Show a pin on the map for every player that is online (place found from the IP address, approximate)'],
         ['website', 'show_recent_on_map', '1', '<b>[Yes]</b> Also show where the players of the last days came from on the map (places and numbers only, no names), so the map is not empty when nobody is online'],
+        ['website', 'allow_registration', '1', '<b>[Yes]</b> Allow visitors to register an account themselves. Set to No to close the Register page (you can still add users in the Dashboard)'],
     ];
 
     /**

@@ -117,6 +117,31 @@ class GameImagesController extends AppController
     }
 
     /**
+     * Turn the .tga files that were copied into the picture folders into .png files.
+     *
+     * @return \Cake\Http\Response
+     */
+    public function convert(): Response
+    {
+        $this->request->allowMethod(['post']);
+        @set_time_limit(300);
+        $service = new GameImageService();
+        $converted = 0;
+        $errors = [];
+        foreach ($service->supportedGames() as $game) {
+            $result = $service->convertLoose($game, (bool)$this->request->getData('force'));
+            $converted += count($result['converted']);
+            $errors = array_merge($errors, $result['errors']);
+        }
+        $this->Flash->set(__('{0} TGA picture(s) converted.', $converted), ['key' => $converted > 0 ? 'success' : 'info']);
+        foreach (array_slice($errors, 0, 5) as $error) {
+            $this->Flash->set($error, ['key' => 'warning']);
+        }
+
+        return $this->redirect(['action' => 'index']);
+    }
+
+    /**
      * Use an uploaded picture for one weapon or map.
      *
      * @return \Cake\Http\Response

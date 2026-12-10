@@ -23,7 +23,7 @@ $nameTruncation = 30;
 
 echo '<table class="table table-hover table-bordered-v2">';
 echo '<thead>';
-echo $this->Html->tableHeaders(array(__('You can also compare ') . $opponents['0']['Killer']['Player']['name'] . __(' to:')));
+echo $this->Html->tableHeaders(array(__('You can also compare ') . h($opponents['0']['Killer']['Player']['name']) . __(' to:')));
 echo '</thead>';
 foreach ($opponents as $k => $v) {
 

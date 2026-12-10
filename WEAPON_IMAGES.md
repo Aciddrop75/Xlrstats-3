@@ -48,7 +48,10 @@ still work, on a PC that has the game; the table below is their process.
 | 4 | PC to server | Upload `webroot/img/games/iourt43/weapons/*.png` and `maps/*.png` (scp or FTP); owner `www-data` |
 | 5 | Server | Own names for maps or weapons: put them in `config/games/local/iourt43.php` (not in the shipped profile, upgrades would replace that) |
 
-Pictures work by file name alone (`<id>.png` for weapons, `<mapname>.png` for maps); an entry in the profile only gives
+Pictures work by file name alone (`<id>.png` for weapons, `<mapname>.png` for maps). A `.tga` with the same name
+(`ut4_turnpike.tga`, `42.tga`) works too: browsers cannot show TGA, so it is converted to a `.png` the first time the
+page needs it, by the **Convert TGA files now** button on the dashboard's Game pictures page, by
+`bin/cake images convert [--game iourt43] [--force]` and by the scheduled `cron` job. The `.tga` stays where it is. An entry in the profile only gives
 them a proper name. Details and options follow below. The same short version is in `INSTALL.md`, section 9, together
 with the warning about `!xlrinit` and the backup advice.
 

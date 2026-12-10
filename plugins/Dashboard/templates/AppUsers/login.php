@@ -53,7 +53,9 @@ $this->assign('title', __('Login • XLRstats'));
 	</div>
 	<hr>
 	<div class="login-footer">
-		<div class="register">Need and account? <?php echo $this->Html->link(__('Register Here'), '/register'); ?></div>
+		<?php if (!isset($allowRegistration) || $allowRegistration): ?>
+		<div class="register"><?php echo __('Need an account?'); ?> <?php echo $this->Html->link(__('Register Here'), '/register'); ?></div>
+		<?php endif; ?>
 		<div class="forgot-password"><?php echo $this->Html->link(__('I forgot my password'), array('plugin' => 'Dashboard', 'prefix' => false, 'controller' => 'AppUsers', 'action' => 'resetPassword')); ?></div>
 		<div><?php echo $this->Html->link(__('Back to Stats Home'), '/'); ?></div>
 	</div>

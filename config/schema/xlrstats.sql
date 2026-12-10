@@ -71,7 +71,8 @@ INSERT INTO `options` (`id`, `group`, `name`, `value`, `locked`, `description`) 
 (34, 'tables', 'table_current_clients', 'current_clients', 0, '<b>[current_clients]</b> Table name for status plugin: current clients'),
 (35, 'website', 'show_map', '1', 0, '<b>[Yes]</b> Show the map on the Online Players page'),
 (36, 'website', 'show_players_on_map', '1', 0, '<b>[Yes]</b> Show a pin on the map for every player that is online (place found from the IP address, approximate)'),
-(37, 'website', 'show_recent_on_map', '1', 0, '<b>[Yes]</b> Also show where the players of the last days came from on the map (places and numbers only, no names), so the map is not empty when nobody is online');
+(37, 'website', 'show_recent_on_map', '1', 0, '<b>[Yes]</b> Also show where the players of the last days came from on the map (places and numbers only, no names), so the map is not empty when nobody is online'),
+(38, 'website', 'allow_registration', '1', 0, '<b>[Yes]</b> Allow visitors to register an account themselves. Set to No to close the Register page (you can still add users in the Dashboard)');
 
 DROP TABLE IF EXISTS `server_groups`;
 CREATE TABLE `server_groups` (

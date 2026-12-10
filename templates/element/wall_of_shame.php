@@ -33,7 +33,7 @@ $nameTruncation = 30;
 					<tr><td style="text-align: center">
 							<?php
 							if (array_key_exists('Player', $v)) {
-								echo $v['Player']['name'];
+								echo h($v['Player']['name']);
 								echo '<br /> <small>(' . $k . ': ' . $this->Number->precision($v[0]['penalties'], 0) . ')</small>';
 							} else {
 								echo '-<br />-';

@@ -237,7 +237,7 @@ if (empty($serverPlayers)) { ?>
 					'exact'		=> true,
 				));
 			if ($trunkedName != $v['ServerPlayer']['Name']) {
-				$trunkedName = '<span rel="tooltip" data-original-title="' . $this->XlrFunctions->fixName($v['ServerPlayer']['Name']) . '">' . $trunkedName . '</span>';
+				$trunkedName = '<span rel="tooltip" data-original-title="' . $this->XlrFunctions->fixName($v['ServerPlayer']['Name']) . '">' . $this->XlrFunctions->fixName($trunkedName) . '</span>';
 			} else {
 				$trunkedName = $this->XlrFunctions->fixName($trunkedName);
 			}

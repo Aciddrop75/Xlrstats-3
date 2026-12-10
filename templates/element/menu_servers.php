@@ -20,7 +20,7 @@ $servers = \Cake\Core\Configure::read('servers');
 foreach ($servers as $server) {
 
 	$serverName = $this->Data->serverName($server['id']);
-	$serverName = $this->XlrFunctions->stripColors($serverName);
+	$serverName = $this->XlrFunctions->serverLabel($serverName);
 
 	//indication and css class for inactive servers
 	$class = null;

@@ -25,7 +25,7 @@ for ($i = 0; $i < $count; $i++) {
 		//Weapon Name
 		if ($k == 1) {
 			$weaponImage = $this->XlrFunctions->getWeaponImage($v);
-			$weaponName = $this->Html->link('<b><small>' . $this->XlrFunctions->getWeaponName($v) . '</small></b>',
+			$weaponName = $this->Html->link('<b><small>' . h($this->XlrFunctions->getWeaponName($v)) . '</small></b>',
 				array(
 					'plugin' => null,
 					'controller' => 'weapon_stats',

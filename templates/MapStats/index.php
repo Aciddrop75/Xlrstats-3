@@ -14,7 +14,7 @@
  */
 
 $serverName = $this->Data->serverName();
-$serverName = $this->XlrFunctions->stripColors($serverName);
+$serverName = $this->XlrFunctions->serverLabel($serverName);
 $this->assign('title', __('Maps • {0} • XLRstats', $serverName));
 
 if (empty($topKillMaps)) {
@@ -144,7 +144,7 @@ $lastChart = $charts ? end($charts) : null;
 						}
 					},
 					subtitle: {
-						text: '<?php echo __('<b>Top Map:</b> {0}', $this->XlrFunctions->getMapName($value['favorite'])); ?>',
+						text: <?php echo $this->XlrFunctions->js(__('<b>Top Map:</b> {0}', h($this->XlrFunctions->getMapName($value['favorite'])))); ?>,
 						style: {
 							'font-family': '"Lato",sans-serif;'
 						},

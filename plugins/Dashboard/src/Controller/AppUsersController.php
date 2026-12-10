@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Dashboard\Controller;
 
 use App\Model\Table\UserDetailsTable;
+use App\Service\RegistrationPolicy;
 use Cake\Core\Configure;
 use Cake\Event\EventInterface;
 use Cake\Http\Response;
@@ -68,7 +69,7 @@ class AppUsersController extends AppController
         if ($this->request->is('post')) {
             $this->Flash->set(__('Invalid e-mail / password combination.  Please try again'), ['key' => 'error']);
         }
-        $this->set('allowRegistration', (bool)(Configure::read('Users.allowRegistration') ?? true));
+        $this->set('allowRegistration', RegistrationPolicy::isOpen());
 
         return null;
     }
@@ -130,7 +131,8 @@ class AppUsersController extends AppController
 
             return $this->redirect('/');
         }
-        if (Configure::read('Users.allowRegistration') === false) {
+        if (!RegistrationPolicy::isOpen()) {
+            // GET and POST alike: a closed site must not create accounts, whatever the form sends
             return $this->redirectHome(__('Registration is closed.'), 'info');
         }
         $users = $this->fetchTable('AppUsers');
@@ -207,7 +209,11 @@ class AppUsersController extends AppController
 
                     return $this->redirect(['action' => 'login']);
                 }
-                $this->Flash->set(__('No user was found with that e-mail.'), ['key' => 'error']);
+                // The same answer whether or not the address belongs to an account: the form must not tell strangers
+                // which e-mail addresses are registered here.
+                $this->Flash->set(__('If that e-mail address belongs to an account, you will receive an e-mail with further instructions shortly'), ['key' => 'success']);
+
+                return $this->redirect(['action' => 'login']);
             }
             $this->viewBuilder()->setTemplate('request_password_change');
 

@@ -75,6 +75,30 @@ class XlrFunctionsHelper extends Helper
     }
 
     /**
+     * A server name for HTML: colour codes removed, characters that mean something in HTML escaped. Server names come
+     * from the Dashboard and from the game server itself, so they are never trusted.
+     *
+     * @param string|null $text Server name
+     * @return string HTML-safe text
+     */
+    public function serverLabel(?string $text): string
+    {
+        return h($this->stripColors($text));
+    }
+
+    /**
+     * A value as a JavaScript string literal (with the quotes), safe inside an inline <script> block: no way out of the
+     * string, no "</script>", no HTML. Use this for every value from the database or the game that goes into a script.
+     *
+     * @param string|int|float|null $value Value
+     * @return string
+     */
+    public function js(string|int|float|null $value): string
+    {
+        return (string)json_encode((string)$value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    }
+
+    /**
      * Is the current page the home page?
      *
      * @return bool
@@ -171,12 +195,32 @@ class XlrFunctionsHelper extends Helper
         $names[] = 'default.png';
         $folder = WWW_ROOT . 'img' . DS . str_replace('/', DS, trim($base, '/')) . DS;
         foreach ($names as $name) {
+            // A picture copied in as .tga (the game's own format) is turned into the .png the browser can show,
+            // the first time it is needed and again when the .tga is newer than the .png.
+            $stem = pathinfo($name, PATHINFO_FILENAME);
+            if (strtolower(pathinfo($name, PATHINFO_EXTENSION)) === 'png' && $this->tgaIsNewer($folder, $stem)) {
+                (new \App\Service\GameImageService())->adoptFile($folder, $stem, $section);
+            }
             if (is_file($folder . $name)) {
                 return $this->Html->image(rtrim($base, '/') . '/' . $name, $options);
             }
         }
 
         return false;
+    }
+
+    /**
+     * Is there a <stem>.tga in the folder that has no up-to-date <stem>.png?
+     *
+     * @param string $folder Picture folder with a trailing separator
+     * @param string $stem File name without extension
+     * @return bool
+     */
+    private function tgaIsNewer(string $folder, string $stem): bool
+    {
+        $tga = (new \App\Service\GameImageService())->findTga($folder, $stem);
+
+        return $tga !== null && (!is_file($folder . $stem . '.png') || (int)@filemtime($tga) > (int)@filemtime($folder . $stem . '.png'));
     }
 
     /**

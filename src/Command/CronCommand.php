@@ -65,6 +65,12 @@ class CronCommand extends Command
             if ($service->requirementProblems()) {
                 return;
             }
+            // pictures copied in by hand as .tga (browsers cannot show them): make the .png files
+            foreach ($service->supportedGames() as $game) {
+                foreach ($service->convertLoose($game)['converted'] as $file) {
+                    $io->out(sprintf('Converted %s picture %s.', $game, $file));
+                }
+            }
             $result = $service->runAuto();
             foreach ($result['results'] as $game => $one) {
                 $io->out(sprintf('Pictures for %s: %d written.', $game, count($one['written'])));

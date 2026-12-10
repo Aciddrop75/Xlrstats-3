@@ -87,6 +87,18 @@ echo $this->Form->end();
 ?>
 <p class="help-block"><?php echo __('Pictures that already come from the game or that you placed by hand are kept. Only missing pictures and the grey generated placeholders are replaced.'); ?></p>
 
+<h3><?php echo __('3. Pictures you copied in yourself (TGA)'); ?></h3>
+<?php
+echo $this->Form->create(null, ['url' => ['action' => 'convert']]);
+echo $this->Form->control('force', [
+	'type' => 'checkbox',
+	'label' => __('Convert again even when the picture is up to date'),
+]);
+echo $this->Form->button(__('Convert TGA files now'), ['class' => 'btn', 'disabled' => !extension_loaded('gd')]);
+echo $this->Form->end();
+?>
+<p class="help-block"><?php echo __('Browsers cannot show .tga files, the format of the game\'s own pictures. Copy a .tga into the maps or weapons picture folder of the game under its name (for example <code>ut4_turnpike.tga</code> for a map or <code>42.tga</code> for a weapon) and it is turned into a .png the first time it is needed; this button and the scheduled cron job convert them too, and replace a grey placeholder. Your .tga file stays where it is.'); ?></p>
+
 <?php foreach ($games as $game => $info) : ?>
 	<h3><?php echo h($info['title']); ?></h3>
 	<div class="row-fluid">

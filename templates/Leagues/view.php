@@ -14,7 +14,7 @@
  */
 
 $serverName = $this->Data->serverName();
-$serverName = $this->XlrFunctions->stripColors($serverName);
+$serverName = $this->XlrFunctions->serverLabel($serverName);
 $this->assign('title', __('{0} • {1} • XLRstats', $leagueValue[3], $serverName));
 
 $this->Html->script('jquery.sparkline', array('block' => true));

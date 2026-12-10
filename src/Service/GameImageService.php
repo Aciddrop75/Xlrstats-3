@@ -43,9 +43,16 @@ class GameImageService
     ];
 
     private const SHOT = '#^levelshots/([^/]+)\.(jpg|jpeg|tga|png)$#i';
-    private const SAFE_NAME = '/^[a-z0-9_.\-]+$/';
+    private const SAFE_NAME = '/^[a-z0-9_][a-z0-9_.\-]*$/';
     private const PICTURE = '/\.(tga|jpe?g|png)$/i';
-    private const MAX_PIXELS = 2000000;
+    /** TGA files are decoded pixel by pixel in PHP: 2048x1024 at most */
+    private const MAX_PIXELS = 2097152;
+    /** PNG/JPEG/GIF: the size the file declares is checked before GD allocates memory for it */
+    private const MAX_DECODE_PIXELS = 12000000;
+    /** One picture inside a .pk3 (the unpacked size is read from the archive before it is unpacked) */
+    private const MAX_ENTRY = 16777216;
+    /** A picture file that was copied into the picture folders by hand */
+    private const MAX_LOOSE = 12582912;
     private const MAX_DOWNLOAD = 157286400; // 150 MB: larger map files are skipped
 
     private string $webRoot;
@@ -516,10 +523,28 @@ class GameImageService
         if ($zip->open($archive, ZipArchive::RDONLY) !== true) {
             return null;
         }
-        $data = $zip->getFromName($entry);
+        $data = $this->zipEntry($zip, $entry);
         $zip->close();
 
-        return $data === false ? null : $data;
+        return $data;
+    }
+
+    /**
+     * One entry of an archive, unless it unpacks to more than MAX_ENTRY (a "zip bomb" must not fill the memory).
+     *
+     * @param \ZipArchive $zip Open archive
+     * @param int|string $entry Index or name of the entry
+     * @return string|null
+     */
+    private function zipEntry(ZipArchive $zip, int|string $entry): ?string
+    {
+        $stat = is_int($entry) ? $zip->statIndex($entry) : $zip->statName($entry);
+        if ($stat === false || (int)($stat['size'] ?? 0) > self::MAX_ENTRY) {
+            return null;
+        }
+        $data = is_int($entry) ? $zip->getFromIndex($entry, self::MAX_ENTRY + 1) : $zip->getFromName($entry, self::MAX_ENTRY + 1);
+
+        return $data === false || strlen($data) > self::MAX_ENTRY ? null : $data;
     }
 
     // ------------------------------------------------------------------------------------------------------------
@@ -536,6 +561,11 @@ class GameImageService
     public function decode(string $raw, bool $keepAlpha = true): ?GdImage
     {
         if (str_starts_with($raw, "\x89PNG") || str_starts_with($raw, "\xFF\xD8") || str_starts_with($raw, 'GIF8')) {
+            // a tiny file can declare a gigantic picture: look at the declared size before GD allocates the memory
+            $info = @getimagesizefromstring($raw);
+            if ($info === false || $info[0] < 1 || $info[1] < 1 || $info[0] * $info[1] > self::MAX_DECODE_PIXELS) {
+                return null;
+            }
             $image = @imagecreatefromstring($raw);
             if ($image === false) {
                 return null;
@@ -551,8 +581,10 @@ class GameImageService
     }
 
     /**
-     * Decoder for Targa (.tga) files: uncompressed and run-length encoded true colour (15/16/24/32 bit) and
-     * grey scale pictures, any origin. GD cannot read TGA everywhere, so this is done here.
+     * Decoder for Targa (.tga) files: uncompressed and run-length encoded true colour (15/16/24/32 bit), colour mapped
+     * (8 bit index) and grey scale pictures, any origin. GD cannot read TGA everywhere, so this is done here. The
+     * pixels are written to the picture while the file is read (nothing is collected in an array), and a file that
+     * declares more than MAX_PIXELS is refused before any memory is reserved for it.
      *
      * @param string $raw File content
      * @param bool $keepAlpha Keep the alpha channel
@@ -560,7 +592,8 @@ class GameImageService
      */
     public function decodeTga(string $raw, bool $keepAlpha = true): ?GdImage
     {
-        if (strlen($raw) < 18) {
+        $length = strlen($raw);
+        if ($length < 18) {
             return null;
         }
         $h = unpack('CidLen/CmapType/Ctype/vmapStart/vmapLen/CmapBits/vx0/vy0/vw/vh/Cbpp/Cdesc', $raw);
@@ -571,33 +604,33 @@ class GameImageService
         $w = $h['w'];
         $height = $h['h'];
         $bpp = $h['bpp'];
-        $rle = $type === 10 || $type === 11;
-        if (!in_array($type, [2, 3, 10, 11], true) || $w < 1 || $height < 1 || $w * $height > self::MAX_PIXELS) {
+        if (!in_array($type, [1, 2, 3, 9, 10, 11], true) || $w < 1 || $height < 1 || $w * $height > self::MAX_PIXELS) {
+            return null;
+        }
+        $rle = $type >= 9;
+        $mapped = $type === 1 || $type === 9;
+        $grey = $type === 3 || $type === 11;
+        if ($mapped) {
+            // 8 bit indexes into a palette of 15/16/24/32 bit entries
+            if ($bpp !== 8 || $h['mapType'] !== 1 || $h['mapLen'] < 1 || !in_array($h['mapBits'], [15, 16, 24, 32], true)) {
+                return null;
+            }
+        } elseif ($grey) {
+            if ($bpp !== 8) {
+                return null;
+            }
+        } elseif (!in_array($bpp, [15, 16, 24, 32], true)) {
             return null;
         }
         $bytes = intdiv($bpp + 7, 8);
-        if (!in_array($bpp, [8, 15, 16, 24, 32], true) || ($bpp === 8) !== ($type === 3 || $type === 11)) {
-            return null;
-        }
-        $pos = 18 + $h['idLen'];
-        if ($h['mapType'] === 1) {
-            $pos += $h['mapLen'] * intdiv($h['mapBits'] + 7, 8);
-        }
-        $total = $w * $height;
         $attrBits = $h['desc'] & 0x0F;
-        $pixels = [];
-        $length = strlen($raw);
 
-        $convert = static function (string $p) use ($bpp, $attrBits, $keepAlpha): int {
-            if ($bpp === 8) {
-                $v = ord($p[0]);
-
-                return ($v << 16) | ($v << 8) | $v;
-            }
-            if ($bpp === 24) {
+        // colour of one pixel or palette entry: $p holds $bits/8 bytes
+        $convert = static function (string $p, int $bits) use ($attrBits, $keepAlpha): int {
+            if ($bits === 24) {
                 return (ord($p[2]) << 16) | (ord($p[1]) << 8) | ord($p[0]);
             }
-            if ($bpp === 32) {
+            if ($bits === 32) {
                 $a = $attrBits > 0 && $keepAlpha ? ord($p[3]) : 255;
 
                 return ((127 - ($a >> 1)) << 24) | (ord($p[2]) << 16) | (ord($p[1]) << 8) | ord($p[0]);
@@ -611,41 +644,35 @@ class GameImageService
             return ((127 - ($a >> 1)) << 24) | ((int)$r << 16) | ((int)$g << 8) | (int)$b;
         };
 
-        if (!$rle) {
-            if ($pos + $total * $bytes > $length) {
+        $pos = 18 + $h['idLen'];
+        $palette = [];
+        if ($h['mapType'] === 1) {
+            $entry = intdiv($h['mapBits'] + 7, 8);
+            if ($pos + $h['mapLen'] * $entry > $length) {
                 return null;
             }
-            for ($i = 0; $i < $total; $i++) {
-                $pixels[] = $convert(substr($raw, $pos + $i * $bytes, $bytes));
-            }
-        } else {
-            while (count($pixels) < $total && $pos < $length) {
-                $packet = ord($raw[$pos++]);
-                $count = ($packet & 0x7F) + 1;
-                if ($packet & 0x80) {
-                    if ($pos + $bytes > $length) {
-                        return null;
-                    }
-                    $value = $convert(substr($raw, $pos, $bytes));
-                    $pos += $bytes;
-                    for ($i = 0; $i < $count; $i++) {
-                        $pixels[] = $value;
-                    }
-                } else {
-                    if ($pos + $count * $bytes > $length) {
-                        return null;
-                    }
-                    for ($i = 0; $i < $count; $i++) {
-                        $pixels[] = $convert(substr($raw, $pos, $bytes));
-                        $pos += $bytes;
-                    }
+            if ($mapped) {
+                for ($i = 0; $i < $h['mapLen']; $i++) {
+                    $palette[$h['mapStart'] + $i] = $convert(substr($raw, $pos + $i * $entry, $entry), $h['mapBits']);
                 }
             }
-            if (count($pixels) < $total) {
-                return null;
-            }
+            $pos += $h['mapLen'] * $entry;
         }
+        // colour of one pixel from its bytes
+        $pixel = $mapped
+            ? static fn (string $p): int => $palette[ord($p[0])] ?? 0
+            : ($grey
+                ? static function (string $p): int {
+                    $v = ord($p[0]);
 
+                    return ($v << 16) | ($v << 8) | $v;
+                }
+                : static fn (string $p): int => $convert($p, $bpp));
+
+        $total = $w * $height;
+        if (!$rle && $pos + $total * $bytes > $length) {
+            return null;
+        }
         $image = imagecreatetruecolor($w, $height);
         if ($image === false) {
             return null;
@@ -654,16 +681,44 @@ class GameImageService
         imagesavealpha($image, true);
         $topDown = ($h['desc'] & 0x20) !== 0;
         $rightToLeft = ($h['desc'] & 0x10) !== 0;
-        for ($row = 0; $row < $height; $row++) {
-            $y = $topDown ? $row : $height - 1 - $row;
-            $base = $row * $w;
-            for ($col = 0; $col < $w; $col++) {
-                $x = $rightToLeft ? $w - 1 - $col : $col;
-                imagesetpixel($image, $x, $y, $pixels[$base + $col]);
+        $put = static function (int $n, int $color) use ($image, $w, $height, $topDown, $rightToLeft): void {
+            $row = intdiv($n, $w);
+            $col = $n - $row * $w;
+            imagesetpixel($image, $rightToLeft ? $w - 1 - $col : $col, $topDown ? $row : $height - 1 - $row, $color);
+        };
+
+        $n = 0;
+        if (!$rle) {
+            for (; $n < $total; $n++) {
+                $put($n, $pixel(substr($raw, $pos + $n * $bytes, $bytes)));
+            }
+
+            return $image;
+        }
+        while ($n < $total && $pos < $length) {
+            $packet = ord($raw[$pos++]);
+            $count = ($packet & 0x7F) + 1;
+            if ($packet & 0x80) {
+                if ($pos + $bytes > $length) {
+                    return null;
+                }
+                $color = $pixel(substr($raw, $pos, $bytes));
+                $pos += $bytes;
+                for ($i = 0; $i < $count && $n < $total; $i++, $n++) {
+                    $put($n, $color);
+                }
+            } else {
+                if ($pos + $count * $bytes > $length) {
+                    return null;
+                }
+                for ($i = 0; $i < $count && $n < $total; $i++, $n++) {
+                    $put($n, $pixel(substr($raw, $pos, $bytes)));
+                    $pos += $bytes;
+                }
             }
         }
 
-        return $image;
+        return $n < $total ? null : $image;
     }
 
     /**
@@ -1087,7 +1142,7 @@ class GameImageService
             for ($i = 0; $i < $zip->numFiles; $i++) {
                 $name = str_replace('\\', '/', (string)$zip->getNameIndex($i));
                 if ($this->isLevelshot($name, $found) && $found === $map) {
-                    $raw = $zip->getFromIndex($i);
+                    $raw = $this->zipEntry($zip, $i);
                 }
             }
             $zip->close();
@@ -1180,6 +1235,130 @@ class GameImageService
         fclose($out);
 
         return $error;
+    }
+
+    /**
+     * The .tga that belongs to a (lower case) picture name: "<stem>.tga", "<stem>.TGA", and, when the .png is still
+     * missing, a file whose name differs only in upper/lower case ("UT4_Abbey.TGA" for "ut4_abbey").
+     */
+    public function findTga(string $folder, string $stem): ?string
+    {
+        if (preg_match('/^[A-Za-z0-9_][A-Za-z0-9_.\-]*$/', $stem) !== 1) {
+            return null;
+        }
+        foreach (['.tga', '.TGA'] as $ext) {
+            if (is_file($folder . $stem . $ext)) {
+                return $folder . $stem . $ext;
+            }
+        }
+        if (is_file($folder . $stem . '.png')) {
+            return null;
+        }
+        $pattern = '';
+        foreach (str_split($stem) as $ch) {
+            $pattern .= ctype_alpha($ch) ? '[' . strtolower($ch) . strtoupper($ch) . ']' : ($ch === '.' ? '.' : $ch);
+        }
+        $found = glob($folder . $pattern . '.[tT][gG][aA]') ?: [];
+
+        return $found !== [] ? $found[0] : null;
+    }
+
+    /**
+     * Turn one picture that was copied into a picture folder as a .tga file into the .png file the pages use
+     * (browsers cannot show TGA). Used by the image helper the first time such a picture is needed.
+     *
+     * A file that cannot be read is remembered (<name>.tga.failed) so that it is not decoded again on every page view.
+     *
+     * @param string $folder Picture folder with a trailing separator
+     * @param string $stem File name without extension, as the page looks for it
+     * @param string $kind maps|weapons
+     * @return bool True when <stem>.png exists now
+     */
+    public function adoptFile(string $folder, string $stem, string $kind): bool
+    {
+        if (!extension_loaded('gd') || !in_array($kind, ['maps', 'weapons'], true) || preg_match('/^[A-Za-z0-9_][A-Za-z0-9_.\-]*$/', $stem) !== 1) {
+            return false;
+        }
+        $tga = $this->findTga($folder, $stem);
+        if ($tga === null) {
+            return false;
+        }
+        $png = $folder . $stem . '.png';
+        $failed = $folder . $stem . '.tga.failed';
+        $time = (int)@filemtime($tga);
+        if (is_file($png) && (int)@filemtime($png) >= $time) {
+            return true;
+        }
+        if (is_file($failed) && (int)@filemtime($failed) >= $time) {
+            return false;
+        }
+        $size = (int)@filesize($tga);
+        $data = $size > 0 && $size <= self::MAX_LOOSE ? @file_get_contents($tga) : false;
+        $converted = $data === false ? null : $this->convert($kind === 'maps' ? 'mapPlate' : 'weaponPlate', $data);
+        if ($converted !== null && $this->store($png, $converted)) {
+            @unlink($failed);
+
+            return true;
+        }
+        @touch($failed);
+
+        return false;
+    }
+
+    /**
+     * Convert every .tga file in the map and weapon picture folders of a game that has no up-to-date .png yet
+     * (the files you copied in by hand: levelshots from the game, your own pictures). The .tga files stay where they are.
+     *
+     * @param string $game Game name
+     * @param bool $force Convert again even when the .png is newer
+     * @return array{converted: list<string>, kept: int, errors: list<string>}
+     */
+    public function convertLoose(string $game, bool $force = false): array
+    {
+        $out = ['converted' => [], 'kept' => 0, 'errors' => []];
+        if (!extension_loaded('gd')) {
+            $out['errors'][] = __('The PHP extension {0} is not installed.', 'GD (php-gd)');
+
+            return $out;
+        }
+        $profile = $this->profile($game);
+        foreach (['maps', 'weapons'] as $kind) {
+            $folder = $this->imageFolder($profile, $kind);
+            if ($folder === null || !is_dir($folder)) {
+                continue;
+            }
+            foreach (scandir($folder) ?: [] as $file) {
+                if (strtolower(substr($file, -4)) !== '.tga' || !is_file($folder . $file)) {
+                    continue;
+                }
+                $stem = strtolower(substr($file, 0, -4));
+                if (!preg_match(self::SAFE_NAME, $stem)) {
+                    $out['errors'][] = $kind . '/' . $file . ': ' . __('Invalid name.');
+                    continue;
+                }
+                $png = $folder . $stem . '.png';
+                $time = (int)@filemtime($folder . $file);
+                if (!$force && is_file($png) && (int)@filemtime($png) >= $time && !$this->isPlaceholder($png, $kind)) {
+                    $out['kept']++;
+                    continue;
+                }
+                $size = (int)@filesize($folder . $file);
+                if ($size < 1 || $size > self::MAX_LOOSE) {
+                    $out['errors'][] = $kind . '/' . $file . ': ' . __('The file is empty or larger than {0} MB.', (int)(self::MAX_LOOSE / 1048576));
+                    continue;
+                }
+                $data = @file_get_contents($folder . $file);
+                $converted = $data === false ? null : $this->convert($kind === 'maps' ? 'mapPlate' : 'weaponPlate', $data);
+                if ($converted !== null && $this->store($png, $converted)) {
+                    @unlink($folder . $stem . '.tga.failed');
+                    $out['converted'][] = $kind . '/' . $file;
+                } else {
+                    $out['errors'][] = $kind . '/' . $file . ': ' . __('The picture could not be read or written.');
+                }
+            }
+        }
+
+        return $out;
     }
 
     /**

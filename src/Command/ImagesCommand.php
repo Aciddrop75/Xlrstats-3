@@ -49,9 +49,9 @@ class ImagesCommand extends Command
         return parent::buildOptionParser($parser)
             ->setDescription([
                 'Takes the map pictures and weapon icons out of your own game installation (.pk3 files).',
-                'Actions: run (default), list, status, auto, set, save.',
+                'Actions: run (default), list, status, auto, set, save, convert.',
             ])
-            ->addArgument('action', ['help' => 'run, list, status, auto, set or save', 'required' => false])
+            ->addArgument('action', ['help' => 'run, list, status, auto, set, save or convert', 'required' => false])
             ->addArgument('kind', ['help' => 'set: maps or weapons', 'required' => false])
             ->addArgument('name', ['help' => 'set: map name or weapon id', 'required' => false])
             ->addArgument('file', ['help' => 'set: picture file (JPG, PNG or TGA)', 'required' => false])
@@ -104,6 +104,8 @@ class ImagesCommand extends Command
                 $io->success('Settings saved.');
 
                 return static::CODE_SUCCESS;
+            case 'convert':
+                return $this->convertLoose($args, $io, $service);
             case 'set':
                 return $this->set($args, $io, $service);
             case 'list':
@@ -115,7 +117,7 @@ class ImagesCommand extends Command
             case 'run':
                 return $this->runExtract($args, $io, $service, $dirs, $fastdl);
         }
-        $io->err('Unknown action "' . $action . '". Use run, list, status, auto, set or save.');
+        $io->err('Unknown action "' . $action . '". Use run, list, status, auto, set, save or convert.');
 
         return static::CODE_ERROR;
     }
@@ -240,6 +242,33 @@ class ImagesCommand extends Command
         $io->out(sprintf('%d map pictures found.', count($shots)));
 
         return static::CODE_SUCCESS;
+    }
+
+    /**
+     * Turn .tga files that were copied into the picture folders into .png files.
+     *
+     * @param \Cake\Console\Arguments $args Arguments
+     * @param \Cake\Console\ConsoleIo $io Console
+     * @param \App\Service\GameImageService $service Service
+     * @return int
+     */
+    private function convertLoose(Arguments $args, ConsoleIo $io, GameImageService $service): int
+    {
+        $games = $args->getOption('game') ? [(string)$args->getOption('game')] : $service->supportedGames();
+        $failed = false;
+        foreach ($games as $game) {
+            $result = $service->convertLoose($game, (bool)$args->getOption('force'));
+            foreach ($result['converted'] as $file) {
+                $io->out(sprintf('%s: converted %s', $game, $file));
+            }
+            foreach ($result['errors'] as $error) {
+                $io->err(sprintf('%s: %s', $game, $error));
+                $failed = true;
+            }
+            $io->out(sprintf('%s: %d converted, %d already up to date.', $game, count($result['converted']), $result['kept']));
+        }
+
+        return $failed ? static::CODE_ERROR : static::CODE_SUCCESS;
     }
 
     /**

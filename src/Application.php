@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace App;
 
 use App\Auth\LegacySha1PasswordHasher;
+use App\Middleware\SecurityHeadersMiddleware;
+use App\Middleware\ThrottleMiddleware;
 use Authentication\AuthenticationService;
 use Authentication\AuthenticationServiceInterface;
 use Authentication\AuthenticationServiceProviderInterface;
@@ -33,6 +35,16 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
     {
         // Loads config/bootstrap.php and config/plugins.php
         parent::bootstrap();
+
+        // The session cookie is Secure on HTTPS (CakePHP detects that itself; Xlr.secureCookies forces it),
+        // and is not sent along with requests that other sites trigger (SameSite=Lax).
+        $session = (array)Configure::read('Session');
+        $session['ini']['session.cookie_samesite'] = 'Lax';
+        $session['ini']['session.use_strict_mode'] = 1;
+        if (Configure::read('Xlr.secureCookies', false)) {
+            $session['ini']['session.cookie_secure'] = 1;
+        }
+        Configure::write('Session', $session);
     }
 
     /**
@@ -41,10 +53,12 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
     public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
     {
         $middlewareQueue
+            ->add(new SecurityHeadersMiddleware())
             ->add(new ErrorHandlerMiddleware(Configure::read('Error'), $this))
             ->add(new AssetMiddleware(['cacheTime' => Configure::read('Asset.cacheTime')]))
             ->add(new RoutingMiddleware($this))
-            ->add(new BodyParserMiddleware());
+            ->add(new BodyParserMiddleware())
+            ->add(new ThrottleMiddleware());
 
         // Until the installer has run there is no database, so no users to authenticate.
         if (Configure::read('Xlr.installed')) {

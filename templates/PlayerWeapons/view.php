@@ -148,7 +148,7 @@ $lastChart = $charts ? end($charts) : null;
 						}
 					},
 					subtitle: {
-						text: '<?php echo __('<b>Top Weapon:</b> {0}', $this->XlrFunctions->getWeaponName($value['favorite'])); ?>',
+						text: <?php echo $this->XlrFunctions->js(__('<b>Top Weapon:</b> {0}', h($this->XlrFunctions->getWeaponName($value['favorite'])))); ?>,
 						style: {
 							'font-family': '"Lato",sans-serif;'
 						},

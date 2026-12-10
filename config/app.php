@@ -70,6 +70,14 @@ return [
             'serialize' => true,
             'duration' => '+1 years',
         ],
+        // Counts of login / password reset / registration attempts per visitor address (src/Middleware/ThrottleMiddleware.php)
+        'xlr_throttle' => [
+            'className' => FileEngine::class,
+            'prefix' => 'xlr_throttle_',
+            'path' => CACHE . 'throttle' . DS,
+            'serialize' => true,
+            'duration' => '+1 days',
+        ],
         // Application caches (same names/durations as XLRstats v3 beta)
         '1sec' => [
             'className' => FileEngine::class,
@@ -184,11 +192,19 @@ return [
      * XLRstats specific settings.
      */
     'Xlr' => [
-        'version' => 'v3.1.16',
+        'version' => 'v3.1.17',
         // Character set used when connecting to the B3 databases.
         'b3Encoding' => 'utf8mb4',
         // Set to true once the whole site runs on HTTPS (CSRF cookie only over HTTPS). Put it in config/app_local.php.
         'secureCookies' => false,
+        // Protective response headers (nosniff, no framing by other sites, referrer policy). false switches them off.
+        'securityHeaders' => true,
+        // Set to true once the site is HTTPS only: browsers then refuse plain HTTP for it for six months.
+        'hsts' => false,
+        // Set to true when a reverse proxy sits in front of the site, so that the visitor's own address (X-Forwarded-For) is used.
+        'trustProxy' => false,
+        // Limits for password guessing and form spam: [attempts, seconds] per visitor address; false switches it off.
+        //   'throttle' => ['login' => [10, 600], 'reset' => [5, 900], 'register' => [10, 3600]],
         // Set to false to completely disable the web installer (e.g. after a manual install).
         'installerEnabled' => true,
         // Map on the "Online players" page (Leaflet + OpenStreetMap data, no API key needed).

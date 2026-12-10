@@ -81,11 +81,11 @@ for ($i = 0; $i < $count; $i++) {
 		}
 		// Reason
 		if ($k == 5) {
-			$v = $this->XlrFunctions->stripColors($v);
+			$v = h($this->XlrFunctions->stripColors($v));
 		}
 		// Admin Name
 		if ($k == 8) {
-			$v = $v ? $v : 'BigBrotherBot';
+			$v = $v ? h($v) : 'BigBrotherBot';
 		}
 	}
 	unset($v);

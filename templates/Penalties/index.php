@@ -14,7 +14,7 @@
  */
 
 $serverName = $this->Data->serverName();
-$serverName = $this->XlrFunctions->stripColors($serverName);
+$serverName = $this->XlrFunctions->serverLabel($serverName);
 $this->assign('title', __('Penalties • {0} • XLRstats', $serverName));
 
 $imgUrl = $this->Url->build('/img/', ['fullBase' => true]);

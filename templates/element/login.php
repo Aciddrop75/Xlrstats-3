@@ -77,8 +77,10 @@
 	</div>
 	<?php else: ?>
 	<div>
-		<a href="<?php echo $this->Url->build('/login'); ?>">Login</a> |
-		<a href="<?php echo $this->Url->build('/register'); ?>">Register</a>
+		<a href="<?php echo $this->Url->build('/login'); ?>">Login</a>
+		<?php if (\App\Service\RegistrationPolicy::isOpen()): ?>
+		| <a href="<?php echo $this->Url->build('/register'); ?>">Register</a>
+		<?php endif; ?>
 	</div>
 	<?php endif; ?>
 </div>

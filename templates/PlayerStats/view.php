@@ -14,7 +14,7 @@
  */
 
 $serverName = $this->Data->serverName();
-$serverName = $this->XlrFunctions->stripColors($serverName);
+$serverName = $this->XlrFunctions->serverLabel($serverName);
 $playerName = $this->XlrFunctions->fixName($playerStats['Player']['name']);
 $this->assign('title', __('{0} • {1} • XLRstats', $playerName, $serverName));
 
@@ -592,7 +592,7 @@ $myPage = false;
 				echo $this->Html->tableCells(array(
 					array(
 						__('Name'),
-						$playerStats['Player']['name'] . ( $playerStats['PlayerStat']['fixed_name'] ? ' (Fixed: ' . $playerStats['PlayerStat']['fixed_name'] . ')' : '' ),
+						h($playerStats['Player']['name']) . ( $playerStats['PlayerStat']['fixed_name'] ? ' (Fixed: ' . h($playerStats['PlayerStat']['fixed_name']) . ')' : '' ),
 						__('Your client name, and if set also the fixed name for XLRstats')
 					),
 					array(
@@ -622,7 +622,7 @@ $myPage = false;
 					),
 					array(
 						__('Group Bits'),
-						$playerStats['Player']['group_bits'] . ' ( Level: ' . $playerStats['Player']['level']['level'] . ' - ' . $playerStats['Player']['level']['name'] . ')',
+						$playerStats['Player']['group_bits'] . ' ( Level: ' . $playerStats['Player']['level']['level'] . ' - ' . h($playerStats['Player']['level']['name']) . ')',
 						__('Group Bits defining your access level and its translated level')
 					),
 					array(

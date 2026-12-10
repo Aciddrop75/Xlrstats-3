@@ -14,5 +14,6 @@
  */
 
 foreach ($serverInfo as $k => $v) {
-	echo $k . ' : ' . $v . '<br />';
+	// the values come from the game server and the B3 database: never trusted
+	echo h((string)$k) . ' : ' . h(is_scalar($v) || $v === null ? (string)$v : json_encode($v)) . '<br />';
 }
