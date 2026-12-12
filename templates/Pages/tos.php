@@ -12,8 +12,9 @@
  * @since         XLRstats v3.0
  * @version       0.1
  */
-$name = \Cake\Core\Configure::read('options.tos_organisation');
-$state = \Cake\Core\Configure::read('options.tos_country');
+// Typed by an administrator in the options: escaped before it goes into the page
+$name = h((string)\Cake\Core\Configure::read('options.tos_organisation'));
+$state = h((string)\Cake\Core\Configure::read('options.tos_country'));
 $this->assign('title', __('Terms of Service • {0} • XLRstats', $name));
 ?>
 

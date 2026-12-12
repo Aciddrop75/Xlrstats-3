@@ -99,6 +99,17 @@ class XlrFunctionsHelper extends Helper
     }
 
     /**
+     * An address from an option that is safe for a link (http(s) or a path on this site), or null.
+     *
+     * @param mixed $url Address
+     * @return string|null
+     */
+    public function safeUrl(mixed $url): ?string
+    {
+        return XlrFunctions::safeUrl($url);
+    }
+
+    /**
      * Is the current page the home page?
      *
      * @return bool

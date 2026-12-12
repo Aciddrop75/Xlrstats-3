@@ -22,7 +22,50 @@ class OptionsTable extends AppTable
         ['website', 'show_players_on_map', '1', '<b>[Yes]</b> Show a pin on the map for every player that is online (place found from the IP address, approximate)'],
         ['website', 'show_recent_on_map', '1', '<b>[Yes]</b> Also show where the players of the last days came from on the map (places and numbers only, no names), so the map is not empty when nobody is online'],
         ['website', 'allow_registration', '1', '<b>[Yes]</b> Allow visitors to register an account themselves. Set to No to close the Register page (you can still add users in the Dashboard)'],
+        ['website', 'community_name', '', '<b>[Empty]</b> Footer: name of your community, used as the text of the community site link (empty: "Our community site")'],
+        ['website', 'community_url', '', '<b>[Empty]</b> Footer: address of your community web site, e.g. https://example.com (empty: not shown)'],
+        ['website', 'forum_url', '', '<b>[Empty]</b> Footer: address of your forums (empty: not shown)'],
+        ['website', 'discord_url', '', '<b>[Empty]</b> Footer: invite link of your Discord server, e.g. https://discord.gg/abc123 (empty: not shown)'],
+        ['website', 'custom_link_name', '', '<b>[Empty]</b> Footer: text of one extra link of your own, e.g. "TeamSpeak" or "Server rules"'],
+        ['website', 'custom_link_url', '', '<b>[Empty]</b> Footer: address of that extra link (empty: not shown)'],
     ];
+
+    /**
+     * Options that apply to the whole site and that a server cannot override in its server options.
+     * (Registration creates site accounts; a server override would open the Register page that was closed.)
+     *
+     * @var array<int, string>
+     */
+    public const SITE_WIDE = ['allow_registration'];
+
+    /**
+     * Options that hold a web address (shown as a link). Their value must be empty, an http(s) address or a
+     * path on this site. Options whose name ends in "_url" are treated the same way.
+     *
+     * @var array<int, string>
+     */
+    public const URL_OPTIONS = ['homelink', 'ban_dispute_link'];
+
+    /**
+     * Check a value typed into the inline editor before it is saved.
+     *
+     * @param string $name Option name
+     * @param string $value New value
+     * @return string|null Error message, or null when the value may be saved
+     */
+    public static function invalidValue(string $name, string $value): ?string
+    {
+        if (in_array($name, self::URL_OPTIONS, true) || str_ends_with($name, '_url')) {
+            if (trim($value) !== '' && \App\Service\XlrFunctions::safeUrl($value) === null) {
+                return __('Please enter a web address that starts with http:// or https:// (or leave it empty).');
+            }
+        }
+        if (str_starts_with($name, 'table_') && !preg_match('/^[A-Za-z0-9_]+$/', $value)) {
+            return __('A table name may only contain letters, digits and underscores.');
+        }
+
+        return null;
+    }
 
     /**
      * @inheritDoc

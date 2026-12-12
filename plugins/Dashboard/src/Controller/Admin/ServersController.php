@@ -82,7 +82,17 @@ class ServersController extends AppController
         }
         $table = $this->fetchTable('Servers');
         if ($this->request->is(['post', 'put', 'patch'])) {
-            $table->patchEntity($server, $this->request->getData(), ['fields' => self::FIELDS]);
+            $data = $this->request->getData();
+            // The form does not show the stored password; an empty field keeps it. It must be typed again when the
+            // database host or user changes, so the stored password is never sent to a host it was not meant for.
+            $keepPassword = (string)($data['dbpass'] ?? '') === '';
+            if ($keepPassword) {
+                unset($data['dbpass']);
+            }
+            $table->patchEntity($server, $data, ['fields' => self::FIELDS]);
+            if ($keepPassword && ($server->isDirty('dbhost') || $server->isDirty('dbuser'))) {
+                $server->setError('dbpass', __('Please enter the database password again when you change the host or user.'));
+            }
             if (!$this->mayUseServerGroup($server->get('server_group_id'))) {
                 $server->setError('server_group_id', __('You cannot use this server group.'));
             }

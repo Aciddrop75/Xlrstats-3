@@ -267,20 +267,34 @@ class AppUsersTable extends AppTable
     /**
      * Start a password reset: store a reset token for the user with this e-mail address.
      *
+     * Only a SHA-256 hash of the token is stored, so a copy of the database (a backup, an SQL injection elsewhere)
+     * cannot be used to reset passwords. The token itself goes out in the e-mail only.
+     *
      * @param string $email E-mail address
-     * @return \Cake\Datasource\EntityInterface|null The user, or null if there is no active, verified user
+     * @return array{0: \Cake\Datasource\EntityInterface, 1: string}|null The user and the token for the e-mail,
+     *   or null if there is no active, verified user
      */
-    public function createPasswordResetToken(string $email): ?EntityInterface
+    public function createPasswordResetToken(string $email): ?array
     {
         $user = $this->find()->where(['AppUsers.email' => $email])->find('auth')->first();
         if (!$user) {
             return null;
         }
-        $user->set('password_token', $this->generateToken());
+        $token = $this->generateToken(64);
+        $user->set('password_token', self::hashToken($token));
         $user->set('email_token_expires', new DateTime('+12 hours'));
         $this->saveOrFail($user, ['checkRules' => false, 'validate' => false]);
 
-        return $user;
+        return [$user, $token];
+    }
+
+    /**
+     * @param string $token Token as sent by e-mail
+     * @return string The value stored in the database
+     */
+    public static function hashToken(string $token): string
+    {
+        return hash('sha256', $token);
     }
 
     /**
@@ -295,7 +309,7 @@ class AppUsersTable extends AppTable
 
         return $this->find('auth')
             ->where([
-                'AppUsers.password_token' => $token,
+                'AppUsers.password_token' => self::hashToken($token),
                 'AppUsers.email_token_expires >=' => new DateTime(),
             ])
             ->first();

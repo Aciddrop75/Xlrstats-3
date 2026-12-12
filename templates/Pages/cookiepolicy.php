@@ -12,7 +12,7 @@
  * @since         XLRstats v3.0
  * @version       0.1
  */
-$name = \Cake\Core\Configure::read('options.tos_organisation');
+$name = h((string)\Cake\Core\Configure::read('options.tos_organisation'));
 $this->assign('title', __('Our Cookie Policy • {0} • XLRstats', $name));
 ?>
 

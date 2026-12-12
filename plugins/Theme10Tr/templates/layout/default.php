@@ -134,28 +134,7 @@
 			<!-- Footer -->
 			<footer class="footer stretch">
 				<div class="container">
-					<div class="footer-links">
-						<?php echo $this->Html->link('XLRstats', 'http://www.xlrstats.com', array('target' => '_blank')); ?> |
-						<?php echo $this->Html->link('BigBrotherBot', 'http://www.bigbrotherbot.net', array('target' => '_blank')); ?> |
-						<?php echo $this->Html->link('Echelon', 'http://www.bigbrotherbot.net/echelon/home', array('target' => '_blank')); ?>
-					</div>
-					<p class="pull-right"><small>
-						<a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank"><img
-								alt="Creative Commons License" style="border-width:0"
-								src="https://i.creativecommons.org/l/by-nc-sa/3.0/80x15.png"/></a> 2005-<?php echo date("Y") ?>
-						<?php echo $this->Html->link('www.xlrstats.com', 'http://www.xlrstats.com', array('target' => '_blank')); ?>,
-						<?php echo $this->Html->link('developed with PhpStorm', 'http://www.jetbrains.com/phpstorm/', array('target' => '_blank')); ?>
-					</small></p>
-					<p>
-						<?php
-						echo $this->Html->link($this->Html->image('logohighchartssm.png', array(
-							'alt' => 'Highcharts', )),
-							'http://www.highcharts.com', array(
-								'target' => '_blank',
-								'escape' => false
-						));
-						?>
-					</p>
+					<?php echo $this->element('footer_links', ['variant' => 'inline']); ?>
 				</div>
 				<?php echo $this->element('geoip_credit'); ?>
 			</footer>

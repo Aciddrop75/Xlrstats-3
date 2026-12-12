@@ -32,7 +32,8 @@ $this->assign('title', __('Server Settings • {0} • XLRstats', $serverName));
 		echo $this->Form->control('gamename', array('type' => 'select', 'options' => $games));
 		echo $this->Form->control('dbhost');
 		echo $this->Form->control('dbuser');
-		echo $this->Form->control('dbpass', array('type' => 'password', 'value' => (string)$server->get('dbpass')));
+		// The stored password is never sent to the browser: an empty field keeps it.
+		echo $this->Form->control('dbpass', array('type' => 'password', 'value' => '', 'autocomplete' => 'new-password', 'required' => false, 'placeholder' => __('Leave empty to keep the current password')));
 		echo $this->Form->control('dbname');
 		echo $this->Form->control('server_group_id', array('options' => $serverGroups));
 		echo $this->Form->control('statusurl');

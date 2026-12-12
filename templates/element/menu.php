@@ -26,7 +26,14 @@
 				<div class="nav-collapse collapse">
 					<ul class="nav">
 						<li>
-							<a href="<?php echo \Cake\Core\Configure::read('options.homelink') ?>">HOME</a>
+							<?php
+							// Option "homelink"; the old default (www.xlrstats.com, no longer maintained) means the home page here
+							$homeLink = $this->XlrFunctions->safeUrl(\Cake\Core\Configure::read('options.homelink'));
+							if ($homeLink === null || preg_match('#^https?://(www\.)?xlrstats\.com/?$#i', $homeLink)) {
+								$homeLink = $this->Url->build('/');
+							}
+							?>
+							<a href="<?php echo h($homeLink) ?>">HOME</a>
 						</li>
 						<li <?php if($this->getName() == 'Pages') echo 'class="active"'; ?>> 
 							<?php echo $this->Html->link(__('XLRSTATS'), array('plugin' => null, 'prefix' => false, 'controller' => 'pages', 'action' => 'display', 'server' => \Cake\Core\Configure::read('server_id'), 'home')); ?>

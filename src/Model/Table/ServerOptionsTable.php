@@ -25,6 +25,9 @@ class ServerOptionsTable extends AppTable
     /**
      * Override global options with the options of the active server.
      *
+     * Overrides of options that are locked now (an override saved before the option was locked) and of site wide
+     * options (OptionsTable::SITE_WIDE) are ignored, so locking an option in the Dashboard always takes effect.
+     *
      * @param int|string|null $serverId Server id
      * @return void
      */
@@ -38,8 +41,24 @@ class ServerOptionsTable extends AppTable
             ->where(['ServerOptions.server_id' => (int)$serverId])
             ->disableHydration()
             ->all();
+        $ignore = array_merge(OptionsTable::SITE_WIDE, $this->lockedOptionNames());
         foreach ($rows as $row) {
+            if (in_array($row['name'], $ignore, true)) {
+                continue;
+            }
             Configure::write('options.' . $row['name'], $row['value']);
+        }
+    }
+
+    /**
+     * @return array<int, string> Names of the global options that are locked
+     */
+    private function lockedOptionNames(): array
+    {
+        try {
+            return \Cake\Datasource\FactoryLocator::get('Table')->get('Options')->lockedOptions();
+        } catch (\Throwable $e) {
+            return [];
         }
     }
 
@@ -70,6 +89,9 @@ class ServerOptionsTable extends AppTable
             ->all();
         $result = [];
         foreach ($rows as $row) {
+            if (in_array($row['name'], OptionsTable::SITE_WIDE, true)) {
+                continue; // set in the global options only
+            }
             if (array_key_exists($row['name'], $overrides)) {
                 $row['value'] = $overrides[$row['name']];
             }

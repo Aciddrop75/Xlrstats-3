@@ -41,7 +41,7 @@ $this->assign('title', __('About XLRstats v3 • XLRstats'));
 
 	<p>
 		To compete in the Leagues you must meet the minimal criteria first. On this server you need at least
-		<? echo \Cake\Core\Configure::read('options.min_connections')?> connections and <?php echo \Cake\Core\Configure::read('options.min_kills')?>
+		<?php echo h((string)\Cake\Core\Configure::read('options.min_connections')) ?> connections and <?php echo h((string)\Cake\Core\Configure::read('options.min_kills')) ?>
 		kills before you appear in the lists. (N.B.: This doesn't apply to the Leagues that are based on the number of
 		connections.)
 	</p>
