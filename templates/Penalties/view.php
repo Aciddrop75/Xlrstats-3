@@ -134,8 +134,10 @@
 
 				if (\Cake\Core\Configure::read('options.ban_disputable') && ($v['Penalty']['time_expire'] == -1 || $v['Penalty']['time_expire'] > $currentTime) && ($v['Penalty']['type'] == 'Ban' || $v['Penalty']['type'] == 'TempBan')) {
 
-					if (\Cake\Core\Configure::read('options.ban_dispute_link')) {
-						$disputeLink = $this->Html->link(__('Dispute'), \Cake\Core\Configure::read('options.ban_dispute_link'), array(
+					$disputeUrl = $this->XlrFunctions->safeUrl(\Cake\Core\Configure::read('options.ban_dispute_link'));
+					if ($disputeUrl !== null) {
+						$disputeLink = $this->Html->link(__('Dispute'), $disputeUrl, array(
+								'rel' => 'noopener noreferrer',
 								'title' => __('Click here to dispute your ban'),
 								'target' => '_blank',
 								'escape' => false,

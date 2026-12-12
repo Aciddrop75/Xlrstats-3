@@ -46,7 +46,11 @@ $icons['User.twitter'] = '<a href="https://twitter.com/%s" target="_blank"><i cl
 		foreach ($userDetails as $k => $v) {
 			if ($k != 'User.clan_tag' && $k != 'email' && $k != 'User.playertoken' && !empty($v)) {
 				$c++;
-				$d = sprintf($icons[$k], h($v));
+				if (!isset($icons[$k])) {
+					continue;
+				}
+				// account names go into the path of an address: encode them, so "/", "?" or "#" cannot change the link
+				$d = sprintf($icons[$k], $k === 'User.public_email' ? h($v) : h(rawurlencode((string)$v)));
 				echo '<li>' . $d . '</li>';
 			}
 		}

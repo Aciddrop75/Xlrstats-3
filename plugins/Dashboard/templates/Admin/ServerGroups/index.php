@@ -57,7 +57,7 @@ $this->assign('title', __('Server Groups • XLRstats'));
 			<td style="width: 20%">
 				<?php
 				echo $this->Html->link($serverGroup->name, '#', array(
-						'id' => 'text-field',
+						'id' => 'server-group-' . $serverGroup->id . '-' . 'name',
 						'data-type' => 'text',							//type of input (text, textarea, select, etc)
 						'data-url' => $this->Url->build(array('plugin' => 'Dashboard', 'prefix' => 'Admin', 'controller' => 'ServerGroups', 'action' => 'edit')),				//url to server-side script to process submitted value
 						'data-pk' => $serverGroup->id,	//primary key of record to be updated (ID in db)
@@ -69,7 +69,7 @@ $this->assign('title', __('Server Groups • XLRstats'));
 			<td style="width: 50%">
 				<?php
 				echo $this->Html->link((string)$serverGroup->description, '#', array(
-						'id' => 'text-field',
+						'id' => 'server-group-' . $serverGroup->id . '-' . 'description',
 						'data-type' => 'text',							//type of input (text, textarea, select, etc)
 						'data-url' => $this->Url->build(array('plugin' => 'Dashboard', 'prefix' => 'Admin', 'controller' => 'ServerGroups', 'action' => 'edit')),				//url to server-side script to process submitted value
 						'data-pk' => $serverGroup->id,	//primary key of record to be updated (ID in db)

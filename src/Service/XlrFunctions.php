@@ -22,6 +22,33 @@ class XlrFunctions
     }
 
     /**
+     * A web address that is safe to put into a link: an absolute http(s) address, or a path on this site that starts
+     * with a single "/". Anything else (javascript:, data:, "//host", text with spaces or quotes) gives null.
+     * Use it for every address that an administrator can type into an option (home link, dispute link, footer links).
+     *
+     * @param mixed $url Address
+     * @return string|null The address, trimmed, or null if it is empty or not safe
+     */
+    public static function safeUrl(mixed $url): ?string
+    {
+        if (!is_string($url)) {
+            return null;
+        }
+        $url = trim($url);
+        if ($url === '' || preg_match('/[\s"\'<>`\\\\]|[\x00-\x1f\x7f]/', $url)) {
+            return null;
+        }
+        if (str_starts_with($url, '/')) {
+            return str_starts_with($url, '//') ? null : $url;
+        }
+        if (!preg_match('#^https?://[^/?\#]+#i', $url) || filter_var($url, FILTER_VALIDATE_URL) === false) {
+            return null;
+        }
+
+        return $url;
+    }
+
+    /**
      * @return \App\Service\GeoIpService
      */
     public function geoIp(): GeoIpService

@@ -48,7 +48,7 @@ INSERT INTO `options` (`id`, `group`, `name`, `value`, `locked`, `description`) 
 (11, 'server', 'ban_disputable', '1', 0, '<b>[Yes]</b> Allow banned players to dispute a ban'),
 (12, 'server', 'showMIA', '1', 0, '<b>[Yes]</b> Show M.I.A. playerblock'),
 (13, 'server', 'opponents_count', '15', 0, '<b>[15]</b> How many opponents to show in the opponents tab on the playerstats pages'),
-(14, 'website', 'homelink', 'http://www.xlrstats.com/', 0, '<b>[http://www.xlrstats.com/]</b> URL to your main community site (http://www.blah.com)'),
+(14, 'website', 'homelink', '/', 0, '<b>[/]</b> Address of the HOME link in the menu, e.g. your community site (https://example.com); / is the home page of these statistics'),
 (15, 'website', 'tos_organisation', 'xlrstats.com', 0, '<b>[xlrstats.com]</b> Terms Of Service: your clan-, community- or organisation name'),
 (16, 'website', 'tos_country', 'The Netherlands', 0, '<b>[The Netherlands]</b> Terms Of Service: your country'),
 (17, 'website', 'must_accept_cookies', '1', 0, '<b>[Yes]</b> To satisfy the European Cookie Law'),
@@ -72,7 +72,13 @@ INSERT INTO `options` (`id`, `group`, `name`, `value`, `locked`, `description`) 
 (35, 'website', 'show_map', '1', 0, '<b>[Yes]</b> Show the map on the Online Players page'),
 (36, 'website', 'show_players_on_map', '1', 0, '<b>[Yes]</b> Show a pin on the map for every player that is online (place found from the IP address, approximate)'),
 (37, 'website', 'show_recent_on_map', '1', 0, '<b>[Yes]</b> Also show where the players of the last days came from on the map (places and numbers only, no names), so the map is not empty when nobody is online'),
-(38, 'website', 'allow_registration', '1', 0, '<b>[Yes]</b> Allow visitors to register an account themselves. Set to No to close the Register page (you can still add users in the Dashboard)');
+(38, 'website', 'allow_registration', '1', 0, '<b>[Yes]</b> Allow visitors to register an account themselves. Set to No to close the Register page (you can still add users in the Dashboard)'),
+(39, 'website', 'community_name', '', 0, '<b>[Empty]</b> Footer: name of your community, used as the text of the community site link (empty: "Our community site")'),
+(40, 'website', 'community_url', '', 0, '<b>[Empty]</b> Footer: address of your community web site, e.g. https://example.com (empty: not shown)'),
+(41, 'website', 'forum_url', '', 0, '<b>[Empty]</b> Footer: address of your forums (empty: not shown)'),
+(42, 'website', 'discord_url', '', 0, '<b>[Empty]</b> Footer: invite link of your Discord server, e.g. https://discord.gg/abc123 (empty: not shown)'),
+(43, 'website', 'custom_link_name', '', 0, '<b>[Empty]</b> Footer: text of one extra link of your own, e.g. "TeamSpeak" or "Server rules"'),
+(44, 'website', 'custom_link_url', '', 0, '<b>[Empty]</b> Footer: address of that extra link (empty: not shown)');
 
 DROP TABLE IF EXISTS `server_groups`;
 CREATE TABLE `server_groups` (

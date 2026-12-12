@@ -37,11 +37,12 @@ if ($penalty['Penalty']['time_expire'] == -1) {
     </tbody>
 </table>
 
-<?php if (\Cake\Core\Configure::read('options.ban_disputable') && \Cake\Core\Configure::read('options.ban_dispute_link') && ($penalty['Penalty']['time_expire'] == -1 || $penalty['Penalty']['time_expire'] > $currentTime )
+<?php $disputeUrl = $this->XlrFunctions->safeUrl(\Cake\Core\Configure::read('options.ban_dispute_link')); ?>
+<?php if (\Cake\Core\Configure::read('options.ban_disputable') && $disputeUrl && ($penalty['Penalty']['time_expire'] == -1 || $penalty['Penalty']['time_expire'] > $currentTime )
 	&& ($penalty['Penalty']['type'] == 'Ban' || $penalty['Penalty']['type'] == 'TempBan')) { ?>
 	<div class="row">
 		<div class="span12">
-			<?php echo '<a href="' . \Cake\Core\Configure::read('options.ban_dispute_link') . '" class="btn btn-primary" target="_blank">' . __('Dispute penalty') . '</a>'; ?>
+			<?php echo '<a href="' . h($disputeUrl) . '" class="btn btn-primary" target="_blank" rel="noopener noreferrer">' . __('Dispute penalty') . '</a>'; ?>
 			</span></div>
 	</div>
 <?php } elseif (\Cake\Core\Configure::read('options.ban_disputable') && \Cake\Core\Configure::read('options.disqus_shortname') && ($penalty['Penalty']['time_expire'] == -1 || $penalty['Penalty']['time_expire'] > $currentTime )

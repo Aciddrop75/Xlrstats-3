@@ -63,6 +63,49 @@ This report lists what the review found, what was changed, what is still open, a
   Ids differ per server database, so this opened the wrong record or a 404, and the 404 page repeated the problem.
   The switcher now goes to the list of the same section (maps, weapons, players, penalties) or to the home page.
 
+### Release 3.1.18
+
+Requested: work on the open GitHub issues and look for security problems again.
+
+* **Issue #3, "Allow visitors to register" only reloads the page: fixed.** The Dashboard made its Yes/No and text fields
+  editable from a list of element ids in `dashboard.js`. Options added later (*Allow visitors to register* and the three
+  map options) were never added to that list, so clicking them did nothing. Every link with `data-url` and `data-pk` is
+  now made editable from its own `data-type`, so new options work without touching the script. The same change fixes
+  the Server Groups page, where the name and description fields of every group shared one id and only the first group
+  could be edited. Tested in headless Chrome: all 86 option fields are editable, *Allow visitors to register* switched
+  to No and back, and `/register` followed it.
+* **Issue #2, obsolete footer links: done.** The footer of all three layouts now comes from one element,
+  `templates/element/footer_links.php`. The links to xlrstats.com, bigbrotherbot.net, Echelon, the B3 news feed and
+  PhpStorm and the empty *Community* entries are gone. New options in *Dashboard > Options > Website Options*
+  (created on existing installs automatically): `community_name`, `community_url`, `forum_url`, `discord_url`,
+  `custom_link_name` and `custom_link_url`. A link with an empty address is not shown. The credit line keeps the names
+  of the original authors and the licence, as the licence asks, without the external Creative Commons picture.
+  The *HOME* menu link used the old default `http://www.xlrstats.com/`; that value, or an unusable one, now opens the
+  home page of the statistics, and new installs start with `/`.
+* **Security: options typed in the Dashboard went into pages unescaped.** The home link, the ban dispute link and the
+  organisation and country of the Terms of Service page were printed as they were stored. A server administrator
+  (who can override options for their servers) could have put a script there that runs when a super administrator
+  opens the page. Links are now used only when they are `http(s)` addresses or paths on the site
+  (`XlrFunctions::safeUrl()`), texts are escaped, and the Dashboard refuses other addresses and table names with
+  characters other than letters, digits and underscores when they are saved.
+* **Security: locked options could still be overridden.** A server override saved before an option was locked kept
+  working. Overrides of locked options are now ignored. *Allow visitors to register* can no longer be overridden per
+  server (registration creates accounts for the whole site).
+* **Security: the B3 database password was sent to the browser** on the server edit form (in the value of the
+  password field). The field is now empty; leaving it empty keeps the stored password, and it must be typed again
+  when the database host or user changes, so the stored password is never sent to another host.
+* **Security: password reset tokens are stored as a SHA-256 hash** (64 characters, the token itself is only in the
+  e-mail), and a reset link stops working when the password is changed while logged in. A reset link that was sent
+  before the update no longer works; request a new one. Tested: e-mail sent to a local SMTP server, the stored value
+  is the hash, the hash itself is refused as a token, the new password works, the token is cleared.
+* **Smaller fixes:** the About page used a PHP short tag (`<? echo`) that is printed as text when `short_open_tag` is
+  off; profile account names (Steam, Facebook, Twitter) are URL-encoded in the contact links; the player page no
+  longer writes warnings to the log when the B3 tables have no `assists` columns.
+* **Checked:** the smoke test (no failures), `php -l` on every changed file, `bin/check-php-compat.php`, the server
+  edit form, the footer in the default and DefaultDark layouts, and a stored script in the home link, dispute link,
+  ToS name and server overrides (none ran).
+* **Not done:** the old front-end libraries (jQuery 1.8, Bootstrap 2) are still in place; the layout work is separate.
+
 ### Release 3.1.17
 
 Requested: look at the open issue on GitHub, review the code for security problems, and let map and weapon pictures be `.tga` files too.
@@ -433,8 +476,8 @@ Final review before the first push to GitHub. Checked: `php -l` on all applicati
 1. **Database passwords of the B3 databases are stored in plain text** in the `servers` table. The application needs
    them to connect, so they cannot be hashed. Give the B3 database user as few rights as possible
    (`SELECT` is enough for reading statistics) and protect the web front database.
-2. **The password reset token is stored as it is sent** (expiring after a short time). Hashing it would be better; it
-   was left as in the original, to keep the database structure unchanged.
+2. **The e-mail verification token is stored as it is sent** (expiring after one day). Since 3.1.18 the password
+   reset token is stored as a hash; the verification token only confirms an e-mail address and was left as it is.
 3. **Old front-end libraries** are kept on purpose to preserve the look and feel: jQuery 1.8.2, Bootstrap 2,
    DataTables 1.9, x-editable. They are old and unmaintained, and jQuery 1.8 has known XSS issues in rarely used APIs.
    Replacing them means redoing the layout.

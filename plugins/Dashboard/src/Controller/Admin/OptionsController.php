@@ -46,6 +46,12 @@ class OptionsController extends AppController
         }
         if ($name === 'locked') {
             $value = $value === '1' ? '1' : '0';
+        } else {
+            $error = \App\Model\Table\OptionsTable::invalidValue((string)$option->get('name'), $value);
+            if ($error !== null) {
+                return $this->inlineEditResponse($error);
+            }
+            $value = trim($value);
         }
         $option->setAccess($name, true);
         $option->set($name, $value);

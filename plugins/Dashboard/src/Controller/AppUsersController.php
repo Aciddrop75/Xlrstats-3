@@ -201,9 +201,9 @@ class AppUsersController extends AppController
         if ($token === null || $token === '') {
             if ($this->request->is('post')) {
                 $email = trim((string)$this->request->getData('email'));
-                $user = $email !== '' ? $users->createPasswordResetToken($email) : null;
-                if ($user) {
-                    if ($this->sendMail('passwordReset', [$user, (string)$user->get('password_token')], __('The e-mail with the instructions could not be sent. Please contact the administrator of this site.'))) {
+                $reset = $email !== '' ? $users->createPasswordResetToken($email) : null;
+                if ($reset) {
+                    if ($this->sendMail('passwordReset', $reset, __('The e-mail with the instructions could not be sent. Please contact the administrator of this site.'))) {
                         $this->Flash->set(__('You should receive an e-mail with further instructions shortly'), ['key' => 'success']);
                     }
 
@@ -273,6 +273,8 @@ class AppUsersController extends AppController
             if (!$form->getErrors()) {
                 $user->setAccess('password', true);
                 $user->set('password', (string)$this->request->getData('new_password'));
+                // a reset link that is still open must not work after the password was changed
+                $user->set('password_token', null);
                 $users->saveOrFail($user, ['checkRules' => false, 'validate' => false]);
                 $this->Flash->set(__('Password changed.'), ['key' => 'success']);
 

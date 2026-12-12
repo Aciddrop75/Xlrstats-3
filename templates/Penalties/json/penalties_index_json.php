@@ -41,8 +41,10 @@ for ($i = 0; $i < $count; $i++) {
 				$class = 'btn btn-small btn-primary disabled';
 			}
 			if (\Cake\Core\Configure::read('options.ban_disputable') && $disputable) {
-				if (\Cake\Core\Configure::read('options.ban_dispute_link') != null) {
-					$v = $this->Html->link($commentIcon . $type, \Cake\Core\Configure::read('options.ban_dispute_link'), array(
+				$disputeUrl = $this->XlrFunctions->safeUrl(\Cake\Core\Configure::read('options.ban_dispute_link'));
+				if ($disputeUrl !== null) {
+					$v = $this->Html->link($commentIcon . $type, $disputeUrl, array(
+							'rel' => 'noopener noreferrer',
 							'title' => __('Click here to dispute your ban'),
 							'class' => $class,
 							'target' => '_blank',

@@ -251,7 +251,7 @@ $myPage = false;
 
 			<div class="box-mini pull-left">
 				<h3>
-					<?php echo $this->Number->format($playerStats['PlayerStat']['assists'], array(
+					<?php echo $this->Number->format($playerStats['PlayerStat']['assists'] ?? 0, array(
 					'places' => 0,
 					'before' => null,
 					'thousands' => '.'
@@ -262,7 +262,7 @@ $myPage = false;
 
 			<div class="box-mini pull-left">
 				<h3>
-					<?php echo $this->Number->format($playerStats['PlayerStat']['assistskill'], array(
+					<?php echo $this->Number->format($playerStats['PlayerStat']['assistskill'] ?? 0, array(
 					'places' => 0,
 					'before' => null,
 					'thousands' => '.'

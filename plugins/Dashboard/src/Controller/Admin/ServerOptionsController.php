@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Dashboard\Controller\Admin;
 
+use App\Model\Table\OptionsTable;
 use Cake\Core\Configure;
 use Cake\Http\Response;
 use Dashboard\Controller\AppController;
@@ -42,9 +43,14 @@ class ServerOptionsController extends AppController
         $global = $this->fetchTable('Options')->find()
             ->where(['Options.name' => $optionName, 'Options.locked IS NOT' => 1])
             ->first();
-        if (!$global || !$this->mayEditServer($serverId)) {
+        if (!$global || in_array($optionName, OptionsTable::SITE_WIDE, true) || !$this->mayEditServer($serverId)) {
             return $this->inlineEditResponse(__('Oops, something went wrong!'));
         }
+        $error = OptionsTable::invalidValue($optionName, $value);
+        if ($error !== null) {
+            return $this->inlineEditResponse($error);
+        }
+        $value = trim($value);
         $table = $this->fetchTable('ServerOptions');
         $row = $table->find()->where(['ServerOptions.name' => $optionName, 'ServerOptions.server_id' => $serverId])->first()
             ?? $table->newEntity(['server_id' => $serverId, 'name' => $optionName]);
