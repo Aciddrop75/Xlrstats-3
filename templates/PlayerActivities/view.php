@@ -57,7 +57,7 @@ $durations = json_encode($duration);
                 type:'column',
                 marginRight:25,
                 marginBottom:125,
-                backgroundColor:'#fff'
+                backgroundColor:null
             },
             credits:{
                 text:'xlrstats',
