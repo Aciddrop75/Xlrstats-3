@@ -104,7 +104,19 @@ Requested: work on the open GitHub issues and look for security problems again.
 * **Checked:** the smoke test (no failures), `php -l` on every changed file, `bin/check-php-compat.php`, the server
   edit form, the footer in the default and DefaultDark layouts, and a stored script in the home link, dispute link,
   ToS name and server overrides (none ran).
-* **Not done:** the old front-end libraries (jQuery 1.8, Bootstrap 2) are still in place; the layout work is separate.
+* **Refreshed layout, phone and tablet layout, Light/Dark/System theme (default theme only).** New
+  `webroot/css/xlrstats.theme.css` (one set of colour variables for a light and a dark theme, cleaner cards, rounded
+  corners), `webroot/css/xlrstats.responsive.css` (Bootstrap 2 responsive grid, built from
+  `webroot/css/less/xlrstats.responsive.less`), `webroot/js/xlrstats.theme.js` and `templates/element/theme_switcher.php`
+  (a Light / Dark / System picker in the header; the choice is kept in the browser, System follows the device), and
+  `webroot/img/logo-dark.png` (light-lettered copy of the stock logo for the dark theme; an uploaded logo is used as it is).
+  On a phone the menu collapses, the server info boxes go two by two, tables scroll inside their card, and the cookie
+  notice is a bar at the bottom of the screen. Charts have a transparent background. The DefaultDark, 10Tr and Minimal
+  themes and the Dashboard are unchanged.
+* **Updating from 3.1.17:** nothing besides the files. The new footer link options are added to the database on the
+  first page view, the reset token column (`varchar(128)`) already fits the 64-character hash, and no file was removed.
+  Reset links sent before the update stop working (see above).
+* **Not done:** the old front-end libraries (jQuery 1.8, Bootstrap 2) are still in place.
 
 ### Release 3.1.17
 
