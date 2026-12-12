@@ -57,7 +57,7 @@ $months = json_encode($month);
 				type: 'spline',
 				marginRight: 25,
 				marginBottom: 125,
-				backgroundColor: '#fff'
+				backgroundColor: null
 			},
 			colors: [
 				'#587ca0'
@@ -118,7 +118,7 @@ $months = json_encode($month);
 				type: 'spline',
 				marginRight: 25,
 				marginBottom: 125,
-				backgroundColor: '#fff'
+				backgroundColor: null
 			},
 			colors: [
 				'#e5744b'

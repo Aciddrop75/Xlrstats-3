@@ -1,0 +1,24 @@
+/**
+ * XLRstats : Real Time Player Stats (http://www.xlrstats.com)
+ * (CC) BY-NC-SA 2005-2013, Mark Weirath, Özgür Uysal
+ *
+ * Licensed under the Creative Commons BY-NC-SA 3.0 License
+ *
+ * Source of ../xlrstats.responsive.css: the responsive grid of Bootstrap 2.3.2 (tablet and phone widths).
+ * Build: lessc -x xlrstats.responsive.less > ../xlrstats.responsive.css
+ * After the build, in the CSS: replace "979px + 1" with 1080px (lessc 1.x does not add up numbers in media
+ * queries), then "max-width:979px" with "max-width:1079px" and "min-width:980px" with "min-width:1080px": the desktop
+ * grid is 1024px wide here (variables.less), so the tablet layout and the collapsed menu reach up to 1079px.
+ */
+
+@import "bootstrap/variables";
+@import "variables";
+
+// variables.less keeps the 1024px desktop grid at every width; tablets get the narrower Bootstrap grid.
+@gridColumnWidth768:      42px;
+@gridGutterWidth768:      20px;
+@gridRowWidth768:         (@gridColumns * @gridColumnWidth768) + (@gridGutterWidth768 * (@gridColumns - 1));
+@fluidGridColumnWidth768: percentage(@gridColumnWidth768/@gridRowWidth768);
+@fluidGridGutterWidth768: percentage(@gridGutterWidth768/@gridRowWidth768);
+
+@import "bootstrap/responsive";

@@ -22,12 +22,18 @@
 		<?php
 		echo $this->Html->charset();
 		?>
-		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
 		<title><?php echo $this->fetch('title'); ?></title>
 		<?php
+		// Sets the Light / Dark / System theme before the page is drawn: keep it first and without async/defer.
+		echo $this->Html->script('xlrstats.theme');
 		echo $this->Html->meta('icon');
 
 		echo $this->Html->css('xlrstats.generic');
+		echo $this->Html->css('xlrstats.responsive');
+		echo $this->Html->css('xlrstats.theme');
 		echo $this->Html->css('https://fonts.googleapis.com/css?family=Lato:400,700');
 		echo $this->Html->css('https://fonts.googleapis.com/css?family=Cuprum:400,400italic,700,700italic');
 
@@ -87,20 +93,24 @@
 		<!-- Main Container -->
 		<div class="container boxed">
 
-			<div class="row">
+			<header class="row site-header">
 				<div class="span4">
 					<span class="logo">
 						<?php
-						echo $this->Html->link($this->Branding->logo(array(
-							'alt' => 'XLRstats', )),
-							'/', array(
-								'escape' => false
-						));
+						$logo = $this->Branding->logo(array('alt' => 'XLRstats', 'class' => 'logo-light'));
+						if (\App\Service\BrandingService::webPath('logo') === null) {
+							// Stock logo: a light-lettered copy for the dark theme. A custom logo is used as it is.
+							$logo .= $this->Html->image('logo-dark.png', array('alt' => 'XLRstats', 'class' => 'logo-dark'));
+						}
+						echo $this->Html->link($logo, '/', array('escape' => false));
 						?>
 					</span>
 				</div>
-				<div class="span8"><?php echo $this->element('login'); ?></div>
-			</div>
+				<div class="span8 header-tools">
+					<?php echo $this->element('theme_switcher'); ?>
+					<?php echo $this->element('login'); ?>
+				</div>
+			</header>
 
 			<!-- Navigation -->
 			<?php echo $this->element('menu'); ?>
