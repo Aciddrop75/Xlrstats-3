@@ -63,6 +63,21 @@ This report lists what the review found, what was changed, what is still open, a
   Ids differ per server database, so this opened the wrong record or a 404, and the 404 page repeated the problem.
   The switcher now goes to the list of the same section (maps, weapons, players, penalties) or to the home page.
 
+### Release 3.1.19
+
+Requested: on a phone the Leagues and Servers menus did not work.
+
+* **Leagues and Servers menus on phones and tablets: fixed.** On a touch screen Bootstrap 2.3 lays an invisible,
+  full-screen `.dropdown-backdrop` over the page when a menu opens, so that a tap outside closes it. In the collapsed
+  (☰) menu that layer covered the open menu itself, so a tap on a league or a server only closed the menu again.
+  `xlrstats.theme.css` now keeps the backdrop in the page flow (`position: static`): taps reach the menu entries, and
+  a tap on the menu heading still closes it. This also covers the theme picker, the login menu and the History tab of
+  the player page on touch screens. Tested in headless Chrome with touch emulation at 390px: a league and the second
+  server open from the phone menu, and desktop menus work as before.
+* **Servers menu before the cookie notice is accepted.** cookieCuttr replaces the Servers menu with its "accept
+  cookies" notice until the visitor accepts. That notice floated out of the phone menu, so the menu looked empty. It is
+  now shown inside the menu as normal text with its Accept button.
+
 ### Release 3.1.18
 
 Requested: work on the open GitHub issues and look for security problems again.
