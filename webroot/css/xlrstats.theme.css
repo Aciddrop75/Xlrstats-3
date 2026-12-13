@@ -768,6 +768,41 @@ legend {
 	border-bottom-color: transparent;
 }
 
+/*
+ * Touch screens: Bootstrap 2.3 puts a full-screen .dropdown-backdrop over the page when a menu opens, so that a tap
+ * outside closes it. In the collapsed (phone) menu that layer sits above the open menu and swallows every tap, so
+ * the Leagues and Servers entries could not be chosen. Keep it in the page flow instead: a tap on a menu entry
+ * reaches the link, and a tap on the toggle still closes the menu.
+ */
+.dropdown-backdrop {
+	position: static;
+}
+
+/* Servers menu before cookies are accepted: cookieCuttr puts its notice inside the menu. */
+.dropdown-menu .cc-cookies-error {
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 8px 14px;
+	background: transparent;
+	color: var(--xlr-text);
+	font-size: 13px;
+	line-height: 1.5;
+	white-space: normal;
+}
+
+.dropdown-menu .cc-cookies-error a.cc-cookie-accept {
+	display: inline-block;
+	margin: 6px 0 0;
+	padding: 2px 12px;
+	border-radius: var(--xlr-radius-sm);
+	color: #fff;
+}
+
+.navbar .nav-collapse .dropdown-menu .cc-cookies-error {
+	color: var(--xlr-header-text);
+}
+
 .navbar .nav > li > .dropdown-menu::after {
 	border-bottom-color: var(--xlr-surface);
 }

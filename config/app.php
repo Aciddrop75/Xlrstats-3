@@ -192,7 +192,7 @@ return [
      * XLRstats specific settings.
      */
     'Xlr' => [
-        'version' => 'v3.1.18',
+        'version' => 'v3.1.19',
         // Character set used when connecting to the B3 databases.
         'b3Encoding' => 'utf8mb4',
         // Set to true once the whole site runs on HTTPS (CSRF cookie only over HTTPS). Put it in config/app_local.php.
