@@ -123,7 +123,7 @@ still in the backup).
 
 ## Newer CakePHP (optional, PHP 8.2 or newer)
 
-The release contains **CakePHP 5.2.16**. CakePHP 5.2 runs on PHP 8.1 to 8.5 and, according to the CakePHP project, still
+The release contains **CakePHP 5.2.18**. CakePHP 5.2 runs on PHP 8.1 to 8.5 and, according to the CakePHP project, still
 gets security fixes until version 5.5 is released (there is no date for that yet). The line that is actively maintained
 is 5.4; it needs PHP 8.2 or newer. There is no need to change anything on a site that works. If you want the newest
 CakePHP 5.x anyway, and run PHP 8.2 or newer, with [Composer](https://getcomposer.org/) installed, in the site folder:
@@ -136,7 +136,7 @@ bash tests/smoke.sh https://your-site/xlrstats      # then look at the site and 
 `composer.json` allows any `5.x` from 5.2 on (`^5.2`); Composer picks the newest one your PHP can run (on PHP 8.1 it
 stays on 5.2.x). The pages were checked against CakePHP 5.4.4 on PHP 8.3 with the smoke test, but with a hand-made copy
 of the dependencies, not with a real `composer update`. A later `bin/upgrade.sh` puts the shipped `vendor/` back
-(CakePHP 5.2.16), so repeat the command after each update, or keep using the shipped version.
+(CakePHP 5.2.18), so repeat the command after each update, or keep using the shipped version.
 
 ## For whoever publishes releases
 

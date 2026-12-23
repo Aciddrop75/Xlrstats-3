@@ -1,13 +1,13 @@
 <?php return array(
     'root' => array(
-        'name' => 'xlrstats/build-vendor',
+        'name' => 'xlrstats/xlrstats-web',
         'pretty_version' => '1.0.0+no-version-set',
         'version' => '1.0.0.0',
         'reference' => null,
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'dev' => true,
+        'dev' => false,
     ),
     'versions' => array(
         'cakephp/authentication' => array(
@@ -22,22 +22,22 @@
         'cakephp/cache' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/cakephp' => array(
-            'pretty_version' => '5.2.16',
-            'version' => '5.2.16.0',
-            'reference' => 'e447dbe70832147b239aeba30b240e4362680ae4',
+            'pretty_version' => '5.2.18',
+            'version' => '5.2.18.0',
+            'reference' => 'b06043e299329c4e8d73ddb058a3816ec6d58ee7',
             'type' => 'library',
             'install_path' => __DIR__ . '/../cakephp/cakephp',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'cakephp/chronos' => array(
-            'pretty_version' => '3.5.1',
-            'version' => '3.5.1.0',
-            'reference' => '00c16f165a762226d58f9cf88f43e54e41093f84',
+            'pretty_version' => '3.5.3',
+            'version' => '3.5.3.0',
+            'reference' => 'dc0798ddae2701ab75102960968b7ef8cdd9e347',
             'type' => 'library',
             'install_path' => __DIR__ . '/../cakephp/chronos',
             'aliases' => array(),
@@ -46,85 +46,85 @@
         'cakephp/collection' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/console' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/core' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/database' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/datasource' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/event' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/form' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/http' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/i18n' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/log' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/orm' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/utility' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'cakephp/validation' => array(
             'dev_requirement' => false,
             'replaced' => array(
-                0 => '5.2.16',
+                0 => '5.2.18',
             ),
         ),
         'composer/ca-bundle' => array(
-            'pretty_version' => '1.6.1',
-            'version' => '1.6.1.0',
-            'reference' => '0c64479fae6952ba4cf021a72c0ac530394c91d4',
+            'pretty_version' => '1.6.2',
+            'version' => '1.6.2.0',
+            'reference' => '5bb2520e8dd254a7c1fc89f5bc33cc549d01d9b1',
             'type' => 'library',
             'install_path' => __DIR__ . '/./ca-bundle',
             'aliases' => array(),
@@ -299,7 +299,7 @@
                 0 => '^3.0',
             ),
         ),
-        'xlrstats/build-vendor' => array(
+        'xlrstats/xlrstats-web' => array(
             'pretty_version' => '1.0.0+no-version-set',
             'version' => '1.0.0.0',
             'reference' => null,

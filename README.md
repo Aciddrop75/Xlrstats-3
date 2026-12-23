@@ -1,7 +1,7 @@
 # XLRstats web v3 (League Edition) for CakePHP 5 / PHP 8.1+ (Linux and Windows)
 
 A port of the XLRstats v3 beta web front for [BigBrotherBot (B3)](https://www.bigbrotherbot.net/) from
-CakePHP 2.4.3 / PHP 5.3 to **CakePHP 5** (5.2.16 is shipped; the newest 5.x works too) and **PHP 8.1 or newer**
+CakePHP 2.4.3 / PHP 5.3 to **CakePHP 5** (5.2.18 is shipped; the newest 5.x works too) and **PHP 8.1 or newer**
 (tested on 8.3). Runs on Linux and on Windows. Current version: see the file `VERSION`.
 
 The look and feel are unchanged: the same themes (`Default`, `DefaultDark`, `Theme10Tr`, `Minimal`),
