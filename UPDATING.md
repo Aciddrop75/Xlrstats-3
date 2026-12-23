@@ -136,7 +136,7 @@ bash tests/smoke.sh https://your-site/xlrstats      # then look at the site and 
 `composer.json` allows any `5.x` from 5.2 on (`^5.2`); Composer picks the newest one your PHP can run (on PHP 8.1 it
 stays on 5.2.x). The pages were checked against CakePHP 5.4.4 on PHP 8.3 with the smoke test, but with a hand-made copy
 of the dependencies, not with a real `composer update`. A later `bin/upgrade.sh` puts the shipped `vendor/` back
-(CakePHP 5.2.16), so repeat the command after each update, or keep using the shipped version.
+(CakePHP 5.2.18), so repeat the command after each update, or keep using the shipped version.
 
 ## For whoever publishes releases
 

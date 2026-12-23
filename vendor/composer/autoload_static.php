@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit2bbb327c8a9cf5b83997cfccd85f0161
+class ComposerStaticInit8ad3ffcf3eb77708f091da2b11e239dd
 {
     public static $files = array (
         '07d7f1a47144818725fd8d91a907ac57' => __DIR__ . '/..' . '/laminas/laminas-diactoros/src/functions/create_uploaded_file.php',
@@ -127,41 +127,6 @@ class ComposerStaticInit2bbb327c8a9cf5b83997cfccd85f0161
     );
 
     public static $classMap = array (
-        'App\\Application' => __DIR__ . '/../..' . '/src/Application.php',
-        'App\\Auth\\LegacySha1PasswordHasher' => __DIR__ . '/../..' . '/src/Auth/LegacySha1PasswordHasher.php',
-        'App\\Model\\Entity\\AppUser' => __DIR__ . '/../..' . '/src/Model/Entity/AppUser.php',
-        'App\\Model\\Table\\AliasesTable' => __DIR__ . '/../..' . '/src/Model/Table/AliasesTable.php',
-        'App\\Model\\Table\\AppTable' => __DIR__ . '/../..' . '/src/Model/Table/AppTable.php',
-        'App\\Model\\Table\\AppUsersTable' => __DIR__ . '/../..' . '/src/Model/Table/AppUsersTable.php',
-        'App\\Model\\Table\\B3Table' => __DIR__ . '/../..' . '/src/Model/Table/B3Table.php',
-        'App\\Model\\Table\\BodyPartsTable' => __DIR__ . '/../..' . '/src/Model/Table/BodyPartsTable.php',
-        'App\\Model\\Table\\GroupsTable' => __DIR__ . '/../..' . '/src/Model/Table/GroupsTable.php',
-        'App\\Model\\Table\\IpAliasesTable' => __DIR__ . '/../..' . '/src/Model/Table/IpAliasesTable.php',
-        'App\\Model\\Table\\LeaguesTable' => __DIR__ . '/../..' . '/src/Model/Table/LeaguesTable.php',
-        'App\\Model\\Table\\MapStatsTable' => __DIR__ . '/../..' . '/src/Model/Table/MapStatsTable.php',
-        'App\\Model\\Table\\MonthlyStatsTable' => __DIR__ . '/../..' . '/src/Model/Table/MonthlyStatsTable.php',
-        'App\\Model\\Table\\OpponentsTable' => __DIR__ . '/../..' . '/src/Model/Table/OpponentsTable.php',
-        'App\\Model\\Table\\OptionsTable' => __DIR__ . '/../..' . '/src/Model/Table/OptionsTable.php',
-        'App\\Model\\Table\\PenaltiesTable' => __DIR__ . '/../..' . '/src/Model/Table/PenaltiesTable.php',
-        'App\\Model\\Table\\PlayerActivitiesTable' => __DIR__ . '/../..' . '/src/Model/Table/PlayerActivitiesTable.php',
-        'App\\Model\\Table\\PlayerHitZonesTable' => __DIR__ . '/../..' . '/src/Model/Table/PlayerHitZonesTable.php',
-        'App\\Model\\Table\\PlayerMapsTable' => __DIR__ . '/../..' . '/src/Model/Table/PlayerMapsTable.php',
-        'App\\Model\\Table\\PlayerStatsTable' => __DIR__ . '/../..' . '/src/Model/Table/PlayerStatsTable.php',
-        'App\\Model\\Table\\PlayerWeaponsTable' => __DIR__ . '/../..' . '/src/Model/Table/PlayerWeaponsTable.php',
-        'App\\Model\\Table\\PlayersTable' => __DIR__ . '/../..' . '/src/Model/Table/PlayersTable.php',
-        'App\\Model\\Table\\ServerGroupsTable' => __DIR__ . '/../..' . '/src/Model/Table/ServerGroupsTable.php',
-        'App\\Model\\Table\\ServerInfoTable' => __DIR__ . '/../..' . '/src/Model/Table/ServerInfoTable.php',
-        'App\\Model\\Table\\ServerOptionsTable' => __DIR__ . '/../..' . '/src/Model/Table/ServerOptionsTable.php',
-        'App\\Model\\Table\\ServerPlayersTable' => __DIR__ . '/../..' . '/src/Model/Table/ServerPlayersTable.php',
-        'App\\Model\\Table\\ServersTable' => __DIR__ . '/../..' . '/src/Model/Table/ServersTable.php',
-        'App\\Model\\Table\\UserDetailsTable' => __DIR__ . '/../..' . '/src/Model/Table/UserDetailsTable.php',
-        'App\\Model\\Table\\UserSoldiersTable' => __DIR__ . '/../..' . '/src/Model/Table/UserSoldiersTable.php',
-        'App\\Model\\Table\\WeaponStatsTable' => __DIR__ . '/../..' . '/src/Model/Table/WeaponStatsTable.php',
-        'App\\Model\\Table\\WeeklyStatsTable' => __DIR__ . '/../..' . '/src/Model/Table/WeeklyStatsTable.php',
-        'App\\Service\\GeoIpService' => __DIR__ . '/../..' . '/src/Service/GeoIpService.php',
-        'App\\Service\\ServerContext' => __DIR__ . '/../..' . '/src/Service/ServerContext.php',
-        'App\\Service\\XlrFunctions' => __DIR__ . '/../..' . '/src/Service/XlrFunctions.php',
-        'App\\Utility\\LegacyShape' => __DIR__ . '/../..' . '/src/Utility/LegacyShape.php',
         'Authentication\\AbstractCollection' => __DIR__ . '/..' . '/cakephp/authentication/src/AbstractCollection.php',
         'Authentication\\AuthenticationPlugin' => __DIR__ . '/..' . '/cakephp/authentication/src/AuthenticationPlugin.php',
         'Authentication\\AuthenticationService' => __DIR__ . '/..' . '/cakephp/authentication/src/AuthenticationService.php',
@@ -995,9 +960,9 @@ class ComposerStaticInit2bbb327c8a9cf5b83997cfccd85f0161
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit2bbb327c8a9cf5b83997cfccd85f0161::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit2bbb327c8a9cf5b83997cfccd85f0161::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit2bbb327c8a9cf5b83997cfccd85f0161::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit8ad3ffcf3eb77708f091da2b11e239dd::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit8ad3ffcf3eb77708f091da2b11e239dd::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit8ad3ffcf3eb77708f091da2b11e239dd::$classMap;
 
         }, null, ClassLoader::class);
     }

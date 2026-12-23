@@ -22,7 +22,7 @@ This guide installs the site from the release package. To put a **new release** 
 * The database of your B3 XLRstats plugin: host, name, user and password. You enter these when you add a game server
   (for every server you add, the web front reads this database; it never writes to it).
 
-**CakePHP version.** The package contains CakePHP **5.2.16** in `vendor/`, so no Composer run is needed. CakePHP 5.2
+**CakePHP version.** The package contains CakePHP **5.2.18** in `vendor/`, so no Composer run is needed. CakePHP 5.2
 runs on PHP 8.1 and newer. The newer lines (5.3, 5.4) need PHP 8.2 or newer; on such a PHP you may run `composer update`
 to move to the newest 5.x (see UPDATING.md, "Newer CakePHP"). Leave `vendor/` as it is if you use PHP 8.1.
 
