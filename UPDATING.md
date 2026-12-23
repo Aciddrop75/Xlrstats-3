@@ -123,7 +123,7 @@ still in the backup).
 
 ## Newer CakePHP (optional, PHP 8.2 or newer)
 
-The release contains **CakePHP 5.2.16**. CakePHP 5.2 runs on PHP 8.1 to 8.5 and, according to the CakePHP project, still
+The release contains **CakePHP 5.2.18**. CakePHP 5.2 runs on PHP 8.1 to 8.5 and, according to the CakePHP project, still
 gets security fixes until version 5.5 is released (there is no date for that yet). The line that is actively maintained
 is 5.4; it needs PHP 8.2 or newer. There is no need to change anything on a site that works. If you want the newest
 CakePHP 5.x anyway, and run PHP 8.2 or newer, with [Composer](https://getcomposer.org/) installed, in the site folder:
