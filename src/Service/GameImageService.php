@@ -313,7 +313,7 @@ class GameImageService
     {
         $problems = [];
         foreach ($dirs as $dir) {
-            if (!is_dir($dir) || !is_readable($dir) || !is_executable($dir)) {
+            if (!$this->canOpen($dir)) {
                 $problems[$dir] = $this->accessProblem($dir);
             } elseif (!$this->archives([$dir])) {
                 $problems[$dir] = __('No .pk3 files in this folder. Use the "q3ut4" folder of the game.');
@@ -321,6 +321,25 @@ class GameImageService
         }
 
         return $problems;
+    }
+
+    /**
+     * Whether this process can list the folder. On Windows, PHP's is_executable() is false for every folder (it
+     * only knows .exe, .bat and similar files), so there the test is whether the folder can be listed.
+     *
+     * @param string $dir Folder
+     * @return bool
+     */
+    private function canOpen(string $dir): bool
+    {
+        if (!is_dir($dir) || !is_readable($dir)) {
+            return false;
+        }
+        if (DIRECTORY_SEPARATOR === '/') {
+            return is_executable($dir);
+        }
+
+        return @scandir($dir) !== false;
     }
 
     /**

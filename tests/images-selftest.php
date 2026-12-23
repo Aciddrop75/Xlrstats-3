@@ -184,6 +184,10 @@ $check('setPicture writes a 240x150 map plate', $error === null && @getimagesize
 $check('setPicture refuses a bad name', $service->setPicture('iourt43', 'maps', '../evil', 'x') !== null);
 $check('setPicture refuses a file that is no picture', $service->setPicture('iourt43', 'weapons', '15', 'not a picture') !== null);
 
+echo "Game folders" . PHP_EOL;
+$check('a readable game folder with .pk3 files has no problem', $service->dirProblems([$game]) === []);
+$check('a missing folder is reported', isset($service->dirProblems([$base . '/nope'])[$base . '/nope']));
+
 echo "Settings" . PHP_EOL;
 $check('rejects a FastDL address that is not http(s)', $service->saveSettings(['fastdl' => 'ftp://x']) !== null);
 $check('saves and reads the settings', $service->saveSettings(['game_dirs' => "/a\n/b", 'fastdl' => 'https://x.example/q3ut4', 'auto' => '1']) === null
