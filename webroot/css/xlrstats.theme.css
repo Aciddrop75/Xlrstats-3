@@ -17,71 +17,74 @@
 
 :root,
 html[data-theme="light"] {
-	--xlr-accent: #f5a711;
-	--xlr-accent-strong: #d98e00;
-	--xlr-accent-contrast: #1d1f24;
+	/* The colours of Echelon's default look (echelon.css), so the two sites look the same side by side. */
+	--xlr-accent: #d9480f;
+	--xlr-accent-rgb: 217, 72, 15;
+	--xlr-accent-strong: #bf400c;
+	--xlr-accent-contrast: #ffffff;
 
-	--xlr-page: #e7eaef;
-	--xlr-container: #f4f6f9;
+	--xlr-page: #f2f3f6;
+	--xlr-container: #f8f9fb;
 	--xlr-surface: #ffffff;
-	--xlr-surface-2: #f7f8fa;
-	--xlr-surface-3: #eef1f5;
-	--xlr-border: #e0e4ea;
-	--xlr-border-strong: #cfd5de;
+	--xlr-surface-2: #f8f9fb;
+	--xlr-surface-3: #eef0f4;
+	--xlr-border: #e2e5eb;
+	--xlr-border-strong: #d3d8e0;
 
-	--xlr-text: #46505d;
-	--xlr-heading: #262c35;
-	--xlr-muted: #7f8a9c;
-	--xlr-link: #0b72b5;
-	--xlr-link-hover: #07507f;
+	--xlr-text: #1b2230;
+	--xlr-heading: #1b2230;
+	--xlr-muted: #667085;
+	--xlr-link: #d9480f;
+	--xlr-link-hover: #bf400c;
 
-	--xlr-header-bg: #2b3036;
-	--xlr-header-text: #cfd6e0;
-	--xlr-footer-bg: #22262c;
-	--xlr-footer-text: #9aa5b6;
+	--xlr-header-bg: #12161d;
+	--xlr-header-text: #aab3c2;
+	--xlr-footer-bg: #12161d;
+	--xlr-footer-text: #aab3c2;
 
 	--xlr-input-bg: #ffffff;
-	--xlr-input-border: #cbd2dc;
-	--xlr-row-hover: #f3f6fa;
-	--xlr-row-stripe: #fafbfc;
+	--xlr-input-border: #d3d8e0;
+	--xlr-row-hover: #fbf8f5;
+	--xlr-row-stripe: #fcfcfd;
 
-	--xlr-shadow: 0 1px 2px rgba(23, 31, 46, .06), 0 2px 8px rgba(23, 31, 46, .05);
-	--xlr-shadow-lg: 0 10px 30px rgba(23, 31, 46, .16);
+	--xlr-shadow: 0 1px 2px rgba(18, 22, 29, .06), 0 2px 8px rgba(18, 22, 29, .05);
+	--xlr-shadow-lg: 0 1px 2px rgba(18, 22, 29, .06), 0 8px 24px -12px rgba(18, 22, 29, .18);
 	--xlr-radius: 8px;
 	--xlr-radius-sm: 5px;
 }
 
 html[data-theme="dark"] {
-	--xlr-accent: #f5a711;
-	--xlr-accent-strong: #ffbb33;
-	--xlr-accent-contrast: #15171b;
+	--xlr-accent: #ff7a3d;
+	--xlr-accent-rgb: 255, 122, 61;
+	--xlr-accent-strong: #ff9560;
+	--xlr-accent-contrast: #1a0d05;
 
-	--xlr-page: #0d1014;
-	--xlr-container: #12161b;
-	--xlr-surface: #1a1f26;
-	--xlr-surface-2: #1f252d;
-	--xlr-surface-3: #262d36;
-	--xlr-border: #2b333d;
-	--xlr-border-strong: #3a4450;
+	--xlr-page: #0d1015;
+	--xlr-container: #0d1015;
+	--xlr-surface: #161a21;
+	--xlr-surface-2: #1b2029;
+	--xlr-surface-3: #212733;
+	--xlr-border: #2a313c;
+	--xlr-border-strong: #384152;
 
-	--xlr-text: #c3cbd6;
-	--xlr-heading: #eef1f5;
-	--xlr-muted: #8b96a7;
-	--xlr-link: #5fb4f2;
-	--xlr-link-hover: #9ad0f7;
+	--xlr-text: #e4e8ef;
+	--xlr-heading: #e4e8ef;
+	--xlr-muted: #9aa4b5;
+	--xlr-link: #ff7a3d;
+	--xlr-link-hover: #ff9560;
 
-	--xlr-header-bg: #171b21;
-	--xlr-header-text: #c3cbd6;
-	--xlr-footer-bg: #0f1216;
-	--xlr-footer-text: #8b96a7;
+	--xlr-header-bg: #0a0d12;
+	--xlr-header-text: #aab3c2;
+	--xlr-footer-bg: #0a0d12;
+	--xlr-footer-text: #9aa4b5;
 
-	--xlr-input-bg: #12161b;
-	--xlr-input-border: #36404b;
-	--xlr-row-hover: #222932;
-	--xlr-row-stripe: #1d222a;
+	--xlr-input-bg: #12161d;
+	--xlr-input-border: #384152;
+	--xlr-row-hover: #1f2530;
+	--xlr-row-stripe: #191e26;
 
-	--xlr-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 2px 10px rgba(0, 0, 0, .25);
-	--xlr-shadow-lg: 0 12px 34px rgba(0, 0, 0, .55);
+	--xlr-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+	--xlr-shadow-lg: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -12px rgba(0, 0, 0, .7);
 	color-scheme: dark;
 }
 
@@ -139,7 +142,7 @@ button:focus-visible,
 }
 
 ::selection {
-	background: rgba(245, 167, 17, .35);
+	background: rgba(var(--xlr-accent-rgb), .35);
 }
 
 /* ==========================================================================
@@ -322,7 +325,7 @@ html[data-theme="dark"] .logo .logo-light:not(:last-child) {
 	background: rgba(255, 255, 255, .95);
 	color: #222;
 	border-color: var(--xlr-accent);
-	box-shadow: 0 0 0 3px rgba(245, 167, 17, .25);
+	box-shadow: 0 0 0 3px rgba(var(--xlr-accent-rgb), .25);
 }
 
 .navbar-search {
@@ -675,7 +678,7 @@ input[type="email"]:focus,
 input[type="search"]:focus,
 select:focus {
 	border-color: var(--xlr-accent);
-	box-shadow: 0 0 0 3px rgba(245, 167, 17, .2);
+	box-shadow: 0 0 0 3px rgba(var(--xlr-accent-rgb), .2);
 }
 
 input[disabled],
