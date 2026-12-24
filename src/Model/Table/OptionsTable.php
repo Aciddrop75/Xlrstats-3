@@ -28,6 +28,8 @@ class OptionsTable extends AppTable
         ['website', 'discord_url', '', '<b>[Empty]</b> Footer: invite link of your Discord server, e.g. https://discord.gg/abc123 (empty: not shown)'],
         ['website', 'custom_link_name', '', '<b>[Empty]</b> Footer: text of one extra link of your own, e.g. "TeamSpeak" or "Server rules"'],
         ['website', 'custom_link_url', '', '<b>[Empty]</b> Footer: address of that extra link (empty: not shown)'],
+        ['website', 'update_check', '1', '<b>[Yes]</b> Look for new XLRstats releases on GitHub and show a notice in the Dashboard when one is available (Dashboard > Updates)'],
+        ['website', 'auto_update', '0', '<b>[No]</b> Install new releases automatically with the scheduled job (bin/cake cron). A backup is made first; see Dashboard > Updates'],
     ];
 
     /**
@@ -36,7 +38,7 @@ class OptionsTable extends AppTable
      *
      * @var array<int, string>
      */
-    public const SITE_WIDE = ['allow_registration'];
+    public const SITE_WIDE = ['allow_registration', 'update_check', 'auto_update'];
 
     /**
      * Options that hold a web address (shown as a link). Their value must be empty, an http(s) address or a

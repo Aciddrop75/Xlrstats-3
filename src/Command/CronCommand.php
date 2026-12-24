@@ -5,6 +5,8 @@ namespace App\Command;
 
 use App\Service\GameImageService;
 use App\Service\GeoIpUpdater;
+use App\Service\UpdateService;
+use Cake\Core\Configure;
 use Cake\Cache\Cache;
 use Cake\Command\Command;
 use Cake\Console\Arguments;
@@ -18,6 +20,7 @@ use Throwable;
  * - removes registrations that were never verified and have expired
  * - empties the cached league awards, so they are recalculated on the next page view
  * - extracts new weapon / map pictures from the game files when "automatic" is switched on (Dashboard > Game pictures)
+ * - looks for a new XLRstats release, and installs it when "auto_update" is switched on (Dashboard > Updates)
  */
 class CronCommand extends Command
 {
@@ -44,6 +47,7 @@ class CronCommand extends Command
 
         $this->extractPictures($io);
         $this->updateGeoIp($io);
+        $this->checkForUpdate($io);
 
         Log::info('Cronjobs finished', ['scope' => 'cron']);
         $io->out('Finished running Cronjobs...');
@@ -105,6 +109,37 @@ class CronCommand extends Command
             }
         } catch (Throwable $e) {
             Log::warning('GeoIP update failed: ' . $e->getMessage(), ['scope' => 'cron']);
+        }
+    }
+
+    /**
+     * Look for a new release (at most every 6 hours) and install it when automatic updates are on.
+     * Runs last: an update replaces the program files.
+     *
+     * @param \Cake\Console\ConsoleIo $io Console
+     * @return void
+     */
+    private function checkForUpdate(ConsoleIo $io): void
+    {
+        try {
+            $this->fetchTable('Options')->load();
+            $check = filter_var(Configure::read('options.update_check', '1'), FILTER_VALIDATE_BOOLEAN);
+            $auto = filter_var(Configure::read('options.auto_update', '0'), FILTER_VALIDATE_BOOLEAN);
+            if (!$check && !$auto) {
+                return;
+            }
+            $service = new UpdateService(null, fn(string $line) => $io->out($line));
+            $latest = $service->latest();
+            if (!$service->isNewer($latest)) {
+                return;
+            }
+            $io->out(sprintf('XLRstats %s is available (installed: %s).', $latest['version'], $service->installedVersion()));
+            if ($auto) {
+                $service->update();
+            }
+        } catch (Throwable $e) {
+            Log::warning('Update check failed: ' . $e->getMessage(), ['scope' => 'cron']);
+            $io->out('Update: ' . $e->getMessage());
         }
     }
 }

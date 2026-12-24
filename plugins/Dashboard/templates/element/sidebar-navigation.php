@@ -43,7 +43,7 @@
 
 	<!-- Accordion Menu -->
 	<?php
-	$globalMenuItems = array ('Servers', 'ServerGroups', 'AppUsers', 'Options', 'Maintenance', 'GameImages', 'Location');
+	$globalMenuItems = array ('Servers', 'ServerGroups', 'AppUsers', 'Options', 'Maintenance', 'GameImages', 'Location', 'Updates');
 	//pr(array($this->getName(), $this->getRequest()->getParam('action')));
 	if (!in_array($this->getName(), $globalMenuItems) || ($this->getName() == 'Servers' && $this->getRequest()->getParam('action') == 'edit')):
 	?>

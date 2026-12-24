@@ -67,8 +67,8 @@ The commands are for Ubuntu 24.04 (its PHP is 8.3) and work the same on Debian a
 
    ```
    cd /var/www
-   sudo unzip ~/xlrstats-3.1.19.zip
-   sudo mv xlrstats-3.1.19 xlrstats
+   sudo unzip ~/xlrstats-3.1.20.zip
+   sudo mv xlrstats-3.1.20 xlrstats
    sudo chown -R www-data:www-data /var/www/xlrstats
    ```
 
@@ -134,8 +134,8 @@ This is the easiest way on Windows 10 / 11 / Server. The steps use XAMPP in `C:\
 4. **Create the database.** Open <http://localhost/phpmyadmin> → *New* → name `xlrstats`, collation
    `utf8mb4_unicode_ci` → *Create*. Then *User accounts* → *Add user account*: user name `xlrstats`, host `localhost`,
    a password, and tick *Grant all privileges on database "xlrstats"* → *Go*.
-5. **Copy the files.** Unzip `xlrstats-3.1.19.zip` (right click → *Extract All*) and copy the **contents** of the
-   folder `xlrstats-3.1.19` into `C:\xampp\htdocs\xlrstats` so that `C:\xampp\htdocs\xlrstats\bin\cake.php` exists. Open
+5. **Copy the files.** Unzip `xlrstats-3.1.20.zip` (right click → *Extract All*) and copy the **contents** of the
+   folder `xlrstats-3.1.20` into `C:\xampp\htdocs\xlrstats` so that `C:\xampp\htdocs\xlrstats\bin\cake.php` exists. Open
    <http://localhost/xlrstats/> in the browser: the installer opens.
    * *The page has no styling, or other addresses give "404 Not found":* Apache does not apply the `.htaccess` files.
      In `C:\xampp\apache\conf\httpd.conf` the line `LoadModule rewrite_module modules/mod_rewrite.so` must not

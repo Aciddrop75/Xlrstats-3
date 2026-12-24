@@ -25,6 +25,8 @@ $booleanValues = array(
 	'show_players_on_map',
 	'show_recent_on_map',
 	'allow_registration',
+	'update_check',
+	'auto_update',
 );
 
 ?>
