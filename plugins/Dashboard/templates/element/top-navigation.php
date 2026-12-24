@@ -69,6 +69,10 @@
 						<?php echo $this->Html->link(__('Maintenance'), array('plugin' => 'Dashboard', 'prefix' => 'Admin', 'controller' => 'Maintenance', 'action' => 'index')); ?>
 					</li>
 
+					<li class="<?php echo $this->getName() == 'Updates' ? 'active' : ''; ?>">
+						<?php echo $this->Html->link(__('Updates'), array('plugin' => 'Dashboard', 'prefix' => 'Admin', 'controller' => 'Updates', 'action' => 'index')); ?>
+					</li>
+
 					<?php endif ?>
 
 					<li class="<?php echo $this->getName() == 'Visit Site' ? 'active' : ''; ?>">
@@ -117,6 +121,10 @@
 
 							<li class="<?php echo $this->getName() == 'Maintenance' ? 'active' : ''; ?>">
 								<?php echo $this->Html->link(__('Maintenance'), array('plugin' => 'Dashboard', 'prefix' => 'Admin', 'controller' => 'Maintenance', 'action' => 'index')); ?>
+							</li>
+
+							<li class="<?php echo $this->getName() == 'Updates' ? 'active' : ''; ?>">
+								<?php echo $this->Html->link(__('Updates'), array('plugin' => 'Dashboard', 'prefix' => 'Admin', 'controller' => 'Updates', 'action' => 'index')); ?>
 							</li>
 
 							<?php endif ?>

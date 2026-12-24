@@ -78,7 +78,9 @@ INSERT INTO `options` (`id`, `group`, `name`, `value`, `locked`, `description`) 
 (41, 'website', 'forum_url', '', 0, '<b>[Empty]</b> Footer: address of your forums (empty: not shown)'),
 (42, 'website', 'discord_url', '', 0, '<b>[Empty]</b> Footer: invite link of your Discord server, e.g. https://discord.gg/abc123 (empty: not shown)'),
 (43, 'website', 'custom_link_name', '', 0, '<b>[Empty]</b> Footer: text of one extra link of your own, e.g. "TeamSpeak" or "Server rules"'),
-(44, 'website', 'custom_link_url', '', 0, '<b>[Empty]</b> Footer: address of that extra link (empty: not shown)');
+(44, 'website', 'custom_link_url', '', 0, '<b>[Empty]</b> Footer: address of that extra link (empty: not shown)'),
+(45, 'website', 'update_check', '1', 0, '<b>[Yes]</b> Look for new XLRstats releases on GitHub and show a notice in the Dashboard when one is available (Dashboard > Updates)'),
+(46, 'website', 'auto_update', '0', 0, '<b>[No]</b> Install new releases automatically with the scheduled job (bin/cake cron). A backup is made first; see Dashboard > Updates');
 
 DROP TABLE IF EXISTS `server_groups`;
 CREATE TABLE `server_groups` (

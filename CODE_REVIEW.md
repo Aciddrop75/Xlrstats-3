@@ -63,6 +63,36 @@ This report lists what the review found, what was changed, what is still open, a
   Ids differ per server database, so this opened the wrong record or a 404, and the 404 page repeated the problem.
   The switcher now goes to the list of the same section (maps, weapons, players, penalties) or to the home page.
 
+### Release 3.1.20
+
+Requested: "the same feature as the Echelon/B3 rebuild: the site checks for a new update and updates itself".
+
+* **New: Dashboard → Updates.** Shows the installed version and the newest GitHub release of Aciddrop75/Xlrstats-3
+  with its notes; *Check now*, *Update to X now*, and *Repair* (install the newest release again). A notice on every
+  Dashboard page tells super administrators when a newer release exists (it reads the last check and never waits
+  for GitHub). Only super administrators can open the page. Echelon follows the newest commit of its branch; this
+  follows published releases, because those are what you test and attach the zip to.
+* **How it installs** (`src/Service/UpdateService.php`): reads `releases/latest` from the GitHub API (cached 6 hours),
+  downloads `xlrstats-X.Y.Z.zip`, checks its size and GitHub's SHA-256 digest, unpacks it into `tmp/updates`, refuses
+  zips that are not XLRstats or have paths that leave the folder, checks the PHP version and extensions from the new
+  `composer.json`, and checks that every file that changes is writable, all before it touches anything. Then it saves
+  the installed version as a zip (outside the web folder when it can; newest 3 kept), writes each file through a
+  temporary file and a rename, removes program files the new release no longer has (and the folders that become
+  empty), writes `VERSION` last, and empties the cache and OPcache. What is kept is the same list as `bin/upgrade.sh`.
+  If a write fails, every file written or removed so far is put back.
+* **Command line:** `bin/cake update [--check] [--repair] [--file ZIP]`. **Cron:** `bin/cake cron` looks for a new
+  release and installs it when the new option *auto_update* is Yes (default No). New option *update_check* (default
+  Yes) switches the looking off. Both are site-wide (not per server).
+* **Tested** (PHP 8.3, the site running as www-data, a real GitHub release): from the Dashboard, a test site at 3.1.18
+  was updated to the real v3.1.19 release; afterwards it was identical to the release zip except for the kept files
+  (config/app_local.php, install.lock, a logo, an own map picture), a stray old file was removed, and the backup zip
+  was written. With `--file`: a normal update (changed, added and removed files), a file the web server may not write
+  (refused, nothing changed), a write that fails half way (everything put back, no temporary files left), a zip that
+  is not XLRstats, a zip with `../` paths (refused), and the limit of 3 backups. The smoke test and the PHP 8.1
+  compatibility check pass.
+* **Not tested:** Windows (rename over an existing file is supported by PHP there, but was not run), IIS, and a
+  server whose PHP has no cURL (the stream fallback is the same code the GeoIP download uses).
+
 ### Release 3.1.19
 
 Requested: on a phone the Leagues and Servers menus did not work.

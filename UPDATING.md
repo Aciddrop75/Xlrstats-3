@@ -26,6 +26,37 @@ The database is not touched. Two rules follow from this table:
 * Your own map names and weapon names go into `config/games/local/<game>.php` (see `config/games/local/README.txt`),
   never into the shipped profile.
 
+## Updating from the Dashboard (since 3.1.20)
+
+**Dashboard → Updates** (super administrators) shows the installed version and the newest release published on
+GitHub (github.com/Aciddrop75/Xlrstats-3/releases), with its release notes. **Check now** asks GitHub again,
+**Update to X.Y.Z now** downloads the release's `xlrstats-X.Y.Z.zip` and installs it, and when you already have the
+newest release, **Repair** writes all its files again (for files that went missing or were changed by hand). While a
+newer release exists, a notice at the top of every Dashboard page says so.
+
+The update keeps and replaces exactly what the table above says, the same as the scripts below. Before it touches a
+file it checks the download (size, and GitHub's SHA-256 checksum), checks that this PHP can run the new release and
+that every file that changes can be written; if not, nothing is changed. It then saves the installed version as a zip
+(in `../xlrstats-backups` next to the site when the web server may write there, else in `tmp/backups`; set
+`'Xlr' => ['update' => ['backupDir' => '/some/folder']]` in `config/app_local.php` to choose; the newest 3 are
+kept). If writing fails half way, the files written so far are put back. The database is not touched; still back it
+up first when the release notes mention database changes.
+
+* **The web server must be allowed to change the site's files.** On Linux the files usually belong to root or to your
+  own user, so the page says it cannot update; then use `bin/upgrade.sh` below, or give the web server user the files
+  (`sudo chown -R www-data:www-data /var/www/xlrstats`). On Windows with XAMPP this normally just works.
+* It needs PHP's `zip` extension and a connection to api.github.com and github.com from the server.
+* A site that is a git checkout (it has a `.git` folder) is updated with `git pull` instead.
+* **Command line:** `bin/cake update --check` only looks, `bin/cake update` installs, `bin/cake update --repair`
+  installs the newest release again, and `bin/cake update --file xlrstats-X.Y.Z.zip` installs a zip you downloaded
+  (for servers that cannot reach GitHub). Run it as the user that owns the files (`sudo -u www-data bin/cake update`).
+  If PHP's OPcache has `opcache.validate_timestamps=0`, restart PHP-FPM or the web server after a command line update.
+* **Automatic updates:** Dashboard → Options → Website Options → *auto_update* = Yes makes the scheduled job
+  (`bin/cake cron`) install new releases by itself (it looks at most every 6 hours). Off by default. *update_check* = No
+  stops the site from asking GitHub at all.
+* Moving **to 3.1.20** is done the old way (the script below), because older versions do not have the Updates page.
+  From 3.1.20 on you can use the Dashboard.
+
 ## Before you start
 
 1. **Back up the database(s)**, once, right before the update. Linux: `bin/xlr-db-backup.sh backup` (see INSTALL.md
